@@ -1,15 +1,14 @@
-# 🎁 Amigo Secreto PWA (Secreto Total en la Nube)
+# 🎁 Amigo Secreto PWA
 
-Aplicación web progresiva (PWA) autocontenida en un único archivo `index.html`, diseñada para teléfonos móviles y tablets. Permite organizar intercambios de **Amigo Secreto** conectada a una base de datos gratuita de **Firebase Realtime Database**, garantizando que **nadie —ni siquiera el organizador— pueda ver quién es el Amigo Secreto hasta el día de la actividad**.
+Aplicación web progresiva (PWA) autocontenida en un único archivo `index.html`, diseñada para teléfonos móviles y tablets. Permite organizar intercambios de **Amigo Secreto** en la nube mediante **Firebase Realtime Database**, asegurando que cada participante vea de inmediato a quién le tocó regalar y su lista de deseos, mientras el administrador no puede ver las parejas de los demás hasta el día del evento.
 
 ## ✨ Características Principales
 
-- **Secreto absoluto hasta el día del evento:** Aunque el sorteo ya se haya realizado, la tarjeta de revelación permanece bloqueada con candado (`🔒`) hasta las `00:00` del día de la actividad. El organizador tampoco tiene acceso a ver las parejas ni los PINs de los participantes.
-- **Base de datos en tiempo real:** Los participantes se anotan desde su teléfono y aparecen en la sala automáticamente sin necesidad de devolver códigos al organizador.
-- **Un solo enlace para todo:** Define una sola vez el nombre, reglas, valor del regalo (`₡`, `$`, `€`, `MX$`) y fecha. El mismo enlace sirve para unirse y para descubrir al Amigo Secreto el día del intercambio.
-- **Privacidad con PIN con Hash:** Cada participante protege su perfil con un PIN secreto de 4 dígitos almacenado mediante *hash* irreversible.
-- **Barra de progreso en tiempo real:** Cuenta regresiva visual con porcentaje y tiempo exacto restante hasta el día de la actividad.
-- **Instalable como App (PWA) + Respaldo JSON:** Ícono personalizado dinámico, soporte para áreas seguras de iPhone/Android y exportación/importación en JSON.
+- **Revelación inmediata para jugadores:** Apenas se realiza el sorteo, cada participante toca su tarjeta de regalo en su teléfono para ver a quién le tocó y qué pidió en su lista de deseos.
+- **Privacidad del administrador hasta la fecha del evento:** El resumen global de parejas en el Panel del Organizador permanece bloqueado (`🔒`) hasta las `00:00` del día programado para la actividad.
+- **Sorteo 100% verificado:** Algoritmo Fisher-Yates + respaldo cíclico de *Sattolo* con verificación de integridad que garantiza que **nadie se saque a sí mismo** y **ningún participante quede sin amigo secreto asignado**.
+- **Un solo enlace en tiempo real:** Los participantes se anotan en la sala desde su teléfono y aparecen automáticamente en la lista sin devolver códigos al organizador.
+- **Barra de progreso en tiempo real + PIN con Hash:** Cuenta regresiva visual hacia la fecha de la actividad, PIN personal de 4 dígitos protegido con *hash* (`pinHash`), ícono PWA dinámico y respaldo JSON.
 
 ## ☁️ Cómo Conectar la Base de Datos Gratuita (2 minutos, una sola vez)
 
@@ -26,10 +25,10 @@ Aplicación web progresiva (PWA) autocontenida en un único archivo `index.html`
 
 ## 🚀 Guía Rápida de Uso
 
-1. **Crear Sala:** El organizador define las reglas, el valor del regalo y la fecha, y comparte el enlace único de la sala por WhatsApp.
+1. **Crear Sala:** El organizador define nombre, reglas, valor del regalo (`₡`, `$`, `€`, `MX$`) y fecha, y comparte el enlace único de la sala por WhatsApp.
 2. **Unirse:** Cada amigo abre el enlace, escribe su **Nombre**, **qué quiere de regalo** y su **PIN secreto de 4 números**.
-3. **Sortear:** Cuando todos están en la lista, el organizador toca **🎲 Realizar Sorteo**. El resultado queda cifrado y bloqueado para todos.
-4. **Descubrir el día del evento:** A partir de las `00:00` del día programado, cada participante abre el mismo enlace (o la app instalada) y toca el regalo para revelar a su Amigo Secreto y su lista de deseos.
+3. **Sortear:** Cuando todos están en la lista, el organizador toca **🎲 Realizar Sorteo**.
+4. **Descubrir:** Cada participante abre el mismo enlace (o la app instalada) y toca la caja de regalo para saber a quién le tocó y su lista de deseos. El organizador solo podrá consultar el resumen completo el día del evento.
 
 ## 📲 Cómo Instalar en tu Teléfono
 
@@ -43,6 +42,7 @@ Aplicación web progresiva (PWA) autocontenida en un único archivo `index.html`
 
 ## 📋 Historial de Versiones (Changelog)
 
-- **v2.1**: Bloqueo estricto de resultados hasta las `00:00` del día de la actividad, eliminación completa de la vista de parejas para el administrador y almacenamiento de PIN mediante *hash* irreversible (`pinHash`).
+- **v2.2**: Los participantes ven de inmediato a su Amigo Secreto y lista de deseos al realizarse el sorteo; el resumen global de parejas para el administrador queda bloqueado hasta las `00:00` del día del evento. Algoritmo de sorteo reforzado con respaldo cíclico de *Sattolo* y verificación estricta (`verifyDrawIntegrity`) para garantizar que nadie se saque a sí mismo ni quede sin asignación.
+- **v2.1**: Bloqueo estricto y almacenamiento de PIN mediante *hash* irreversible (`pinHash`).
 - **v2.0**: Conexión directa a Firebase Realtime Database (vía REST API), enlace único por sala, sincronización automática cada 6 segundos, PIN personal y edición de deseos.
 - **v1.0**: Versión inicial offline mediante códigos `INV:`, `REG:` y `SEC:`, barra de progreso en tiempo real, ícono PWA dinámico y respaldo JSON.
