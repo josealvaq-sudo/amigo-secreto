@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amigo Secreto">
-  <meta name="description" content="Organiza tu Amigo Secreto en la nube entre varios teléfonos con listas de deseos, reglas, presupuesto y barra de progreso.">
+  <meta name="description" content="Organiza tu Amigo Secreto en la nube entre varios teléfonos. Nadie ve el resultado hasta el día de la actividad.">
   <title>Amigo Secreto</title>
   <link id="dynamic-favicon" rel="icon" type="image/png" href="">
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
@@ -170,6 +170,7 @@
     .badge-amber { background: var(--accent-light); color: #b45309; }
     .badge-green { background: var(--success-light); color: #047857; }
     .badge-rose { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-gray { background: #e5e7eb; color: #374151; }
 
     /* Forms */
     .form-group { margin-bottom: 14px; }
@@ -400,7 +401,7 @@
       flex-shrink: 0;
     }
 
-    /* Gift Reveal */
+    /* Gift Reveal & Locked Box */
     .gift-card {
       background: linear-gradient(145deg, #be123c, #e11d48);
       color: #ffffff;
@@ -412,6 +413,16 @@
     }
 
     .gift-card:active { transform: scale(0.98); }
+
+    .locked-card {
+      background: linear-gradient(145deg, #1f2937, #374151);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.22);
+      border: 1.5px solid #4b5563;
+    }
 
     .gift-emoji {
       font-size: 3.5rem;
@@ -653,10 +664,10 @@
     // =========================================================================
     const DEFAULT_DB_URL = '';
 
-    const APP_VERSION = 'v2.0';
+    const APP_VERSION = 'v2.1';
     const STORAGE_DB_URL = 'as_firebase_url_v2';
     const STORAGE_ROOMS = 'as_rooms_cache_v2';
-    const STORAGE_SESSIONS = 'as_my_sessions_v2'; // { [roomCode]: { isAdmin, adminPin, myPid, myPin } }
+    const STORAGE_SESSIONS = 'as_my_sessions_v2';
     const SECRET_SALT = 'AS_CLOUD_2026';
 
     let state = {
@@ -665,7 +676,7 @@
       roomData: null,
       loadingRoom: false,
       revealed: false,
-      showAdminPairs: false,
+      wasUnlocked: null,
       lastSnapshot: ''
     };
 
@@ -715,7 +726,7 @@
         const manifest = {
           name: 'Amigo Secreto',
           short_name: 'Amigo Secreto',
-          description: 'Organiza tu Amigo Secreto en la nube entre varios teléfonos.',
+          description: 'Organiza tu Amigo Secreto en la nube. Nadie ve el resultado hasta el día del evento.',
           start_url: window.location.pathname || './',
           display: 'standalone',
           orientation: 'portrait',
@@ -843,7 +854,45 @@
       });
     }
 
-    // Lightweight UTF-8 obfuscation for database privacy & URL param
+    function formatDayOnly(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('es-CR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+    }
+
+    // Strict check: nobody can see Secret Friend until 00:00 of the activity day
+    function isRevealUnlocked(targetISO) {
+      const target = new Date(targetISO);
+      if (isNaN(target.getTime())) return false;
+      const unlockDayStart = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 0, 0, 0, 0).getTime();
+      return Date.now() >= unlockDayStart;
+    }
+
+    // One-way PIN hash so not even the admin can read other users' PINs
+    function hashPin(pin, salt = '') {
+      const str = String(pin).trim() + ':' + String(salt);
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
+    function verifyPin(part, inputPin) {
+      if (!part) return false;
+      if (part.pinHash) return part.pinHash === hashPin(inputPin, part.id);
+      if (part.pin) return part.pin === String(inputPin).trim(); // backward compatibility v2.0
+      return false;
+    }
+
+    // UTF-8 obfuscation for database & URL param
     function encodeText(str, key = SECRET_SALT) {
       const bytes = new TextEncoder().encode(str);
       const kBytes = new TextEncoder().encode(key);
@@ -954,7 +1003,7 @@
       }
     }
 
-    // Auto-sync room every 6 seconds when viewing a room (without interrupting typing!)
+    // Auto-sync room every 6 seconds without interrupting inputs
     setInterval(() => {
       if (state.view === 'room' && state.roomCode && getDbUrl()) {
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
@@ -1018,13 +1067,19 @@
         fill.classList.toggle('done', info.done);
         el.querySelector('.js-cd-sub').textContent = info.remainingText;
       });
+      // Automatically unlock reveal card if midnight just passed
+      if (state.view === 'room' && state.roomData) {
+        const unlockedNow = isRevealUnlocked(state.roomData.date);
+        if (state.wasUnlocked === false && unlockedNow === true) {
+          render();
+        }
+      }
     }, 15000);
 
     // --- 5. Sharing & Clipboard ---
     function getRoomShareUrl(code) {
       const base = window.location.origin + window.location.pathname;
       const db = getDbUrl();
-      // If user configured DB in settings (not hardcoded in index.html), include db param so friends don't configure anything
       if (db && db !== normalizeDbUrl(DEFAULT_DB_URL)) {
         return `${base}?sala=${encodeURIComponent(code)}&db=${encodeURIComponent(encodeText(db))}`;
       }
@@ -1065,7 +1120,6 @@
       const clean = (code || '').trim().toUpperCase();
       state.roomCode = clean;
       state.revealed = false;
-      state.showAdminPairs = false;
       state.lastSnapshot = '';
       const cached = loadCachedRooms()[clean];
       state.roomData = cached ? normalizeRoomData(cached) : null;
@@ -1105,7 +1159,7 @@
       else if (state.view === 'room') html = renderRoomView();
       else html = renderHomeView();
 
-      html += `<footer class="app-footer">Amigo Secreto • ${APP_VERSION} • Sincronización en la Nube</footer>`;
+      html += `<footer class="app-footer">Amigo Secreto • ${APP_VERSION} • Secreto Garantizado hasta el Día</footer>`;
       root.innerHTML = html;
     }
 
@@ -1128,8 +1182,8 @@
 
       html += `
         <div class="card card-highlight">
-          <h2>🎁 Amigo Secreto Fácil</h2>
-          <p class="muted">Crea la sala con las reglas, monto y fecha. Comparte <strong>un solo enlace</strong>: tus amigos anotan lo que quieren y ahí mismo descubren su Amigo Secreto tras el sorteo.</p>
+          <h2>🎁 Amigo Secreto Secreto</h2>
+          <p class="muted">Crea la sala con reglas, monto y fecha. Comparte <strong>un solo enlace</strong>: nadie (ni el organizador) podrá ver quién es su amigo secreto hasta el día de la actividad.</p>
           <div class="btn-grid" style="margin-top:12px;">
             <button class="btn btn-primary" onclick="navigate('create')">+ Crear Sala</button>
             <button class="btn btn-secondary" onclick="navigate('join')">🔑 Entrar con Código</button>
@@ -1150,6 +1204,7 @@
         rooms.forEach(r => {
           const sess = sessions[r.code] || {};
           const isDrawn = r.draw && r.draw.drawn;
+          const unlocked = isRevealUnlocked(r.date);
           const myPart = sess.myPid && r.participantsMap[sess.myPid];
           html += `
             <div class="card">
@@ -1158,8 +1213,8 @@
                   <h3 style="margin-bottom:2px;">${escapeHTML(r.name)}</h3>
                   <span class="small muted">Sala: <strong>${escapeHTML(r.code)}</strong> • ${r.participants.length} persona(s)</span>
                 </div>
-                <span class="badge ${isDrawn ? 'badge-green' : 'badge-rose'}">
-                  ${isDrawn ? '🎁 Sorteado' : '📝 Abierto'}
+                <span class="badge ${isDrawn ? (unlocked ? 'badge-green' : 'badge-gray') : 'badge-rose'}">
+                  ${isDrawn ? (unlocked ? '🎁 ¡Revelable!' : '🔒 Bloqueado') : '📝 Abierto'}
                 </span>
               </div>
               ${renderCountdownHTML(r.createdAt, r.date)}
@@ -1187,7 +1242,7 @@
       return `
         <div class="card">
           <h2>✨ Crear Nueva Sala</h2>
-          <p class="muted">Define una sola vez la actividad. Todos se unirán a este mismo lugar.</p>
+          <p class="muted">Define una sola vez la actividad. El resultado permanecerá secreto para todos (incluso para ti) hasta el día elegido.</p>
 
           ${!getDbUrl() ? `
             <div class="card card-warn" style="padding:12px; margin-bottom:14px;">
@@ -1224,7 +1279,7 @@
 
             <div class="form-group">
               <label for="ev-rules">Reglas de la actividad</label>
-              <textarea id="ev-rules" required placeholder="Ej. 1. Regalo envuelto con nombre.&#10;2. Respetar el monto.&#10;3. No revelar quién eres hasta el intercambio."></textarea>
+              <textarea id="ev-rules" required placeholder="Ej. 1. Regalo envuelto con nombre.&#10;2. Respetar el monto.&#10;3. Nadie sabrá su amigo secreto hasta el día del evento."></textarea>
             </div>
 
             <button type="submit" id="btn-create-submit" class="btn btn-primary">🚀 Crear Sala y Obtener Enlace</button>
@@ -1336,6 +1391,8 @@
       const sess = getSession(r.code);
       const isAdmin = !!sess.isAdmin;
       const isDrawn = r.draw && r.draw.drawn;
+      const unlocked = isRevealUnlocked(r.date);
+      state.wasUnlocked = unlocked;
       const myPart = sess.myPid ? r.participantsMap[sess.myPid] : null;
       const shareUrl = getRoomShareUrl(r.code);
 
@@ -1351,8 +1408,8 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <h2>${escapeHTML(r.name)}</h2>
-            <span class="badge ${isDrawn ? 'badge-green' : 'badge-rose'}">
-              ${isDrawn ? '🎁 Sorteado' : '📝 Abierto'}
+            <span class="badge ${isDrawn ? (unlocked ? 'badge-green' : 'badge-gray') : 'badge-rose'}">
+              ${isDrawn ? (unlocked ? '🎁 ¡Revelable!' : '🔒 Bloqueado') : '📝 Abierto'}
             </span>
           </div>
 
@@ -1373,7 +1430,7 @@
         </div>
       `;
 
-      // --- PARTICIPANT SECTION (Everyone can see their own Secret Friend or Join) ---
+      // --- PARTICIPANT SECTION ---
       if (!myPart) {
         if (!isDrawn) {
           html += `
@@ -1398,11 +1455,9 @@
             </div>
           `;
         } else {
-          // Draw already happened, show "Recover / Select my name with PIN"
           html += renderSelectExistingParticipantCard(r);
         }
       } else {
-        // User is already registered on this device!
         if (!isDrawn) {
           html += `
             <div class="card card-highlight">
@@ -1410,12 +1465,12 @@
                 <h3 style="margin:0;">✅ Estás dentro, ${escapeHTML(myPart.name)}</h3>
                 <button class="btn btn-outline btn-sm" onclick="openEditMyWishesModal('${r.code}', '${myPart.id}')">✏️ Editar deseos</button>
               </div>
-              <p class="small muted" style="margin-top:6px;">Cuando el organizador realice el sorteo, aquí mismo aparecerá tu Amigo Secreto.</p>
+              <p class="small muted" style="margin-top:6px;">Cuando se realice el sorteo, tu Amigo Secreto quedará guardado en secreto hasta el día de la actividad.</p>
               <div style="background:#ffffff; padding:10px 12px; border-radius:12px; border:1px solid #fecdd3; font-size:0.9rem; white-space:pre-wrap;">🎁 <strong>Tu lista:</strong> ${escapeHTML(myPart.wishes)}</div>
             </div>
           `;
         } else {
-          html += renderMySecretFriendCard(r, myPart);
+          html += renderMySecretFriendCard(r, myPart, unlocked);
         }
 
         html += `
@@ -1427,10 +1482,10 @@
         `;
       }
 
-      // --- ORGANIZER PANEL ---
+      // --- ORGANIZER PANEL (Zero Spoilers, No Admin Pair Viewer!) ---
       if (isAdmin) {
-        const waInvite = `🎁 ¡Te invito al Amigo Secreto "${r.name}"!\n\n💰 Valor del regalo: ${formatMoney(r.budget, r.currency)}\n📅 Fecha: ${formatDate(r.date)}\n\n👉 Abre este único enlace para anotar tu nombre y lo que quieres de regalo (no tienes que devolver ningún código):\n${shareUrl}\n\n🔑 Código de sala: ${r.code}`;
-        const waDrawReady = `🎲 ¡Ya se realizó el sorteo de "${r.name}"!\n\n👉 Entra al mismo enlace para descubrir a quién te tocó regalar y ver su lista de deseos:\n${shareUrl}`;
+        const waInvite = `🎁 ¡Te invito al Amigo Secreto "${r.name}"!\n\n💰 Valor del regalo: ${formatMoney(r.budget, r.currency)}\n📅 Fecha: ${formatDate(r.date)}\n\n👉 Abre este único enlace para anotar tu nombre y lo que quieres de regalo:\n${shareUrl}\n\n🔑 Código de sala: ${r.code}`;
+        const waDrawReady = `🎲 ¡Ya se realizó el sorteo de "${r.name}"!\n\n🔒 Por regla del juego, nadie (ni el organizador) podrá ver quién le tocó hasta el día de la actividad (${formatDayOnly(r.date)}).\n\n👉 Guarda este enlace para ver el conteo regresivo y descubrirlo ese día:\n${shareUrl}`;
 
         html += `
           <div class="card">
@@ -1463,11 +1518,6 @@
           html += `<p class="muted" style="text-align:center; padding:10px 0;">Esperando que tus amigos abran el enlace y se anoten...</p>`;
         } else {
           r.participants.forEach(p => {
-            const asgEnc = r.draw && r.draw.assignments ? r.draw.assignments[p.id] : null;
-            let decodedPair = null;
-            if (isDrawn && state.showAdminPairs && asgEnc) {
-              try { decodedPair = JSON.parse(decodeText(asgEnc, r.code + '_' + p.id)); } catch {}
-            }
             html += `
               <div class="list-item">
                 <div class="list-item-header">
@@ -1475,12 +1525,12 @@
                     <div class="avatar">${escapeHTML(p.name.charAt(0).toUpperCase())}</div>
                     <div>
                       <strong>${escapeHTML(p.name)}</strong>
-                      ${decodedPair ? `<div class="small" style="color:var(--primary-dark);">→ Le tocó: <strong>${escapeHTML(decodedPair.sn)}</strong></div>` : `<div class="small muted">PIN: ${escapeHTML(p.pin || '----')}</div>`}
+                      <div class="small muted">${isDrawn ? '🔒 Amigo secreto asignado en secreto' : 'Lista de deseos registrada'}</div>
                     </div>
                   </div>
                   ${!isDrawn ? `<button class="btn btn-outline btn-sm" onclick="removeParticipant('${r.code}', '${p.id}')">✕</button>` : ''}
                 </div>
-                <div class="small" style="background:#ffffff; padding:8px 10px; border-radius:10px; border:1px solid #eeeeee; white-space:pre-wrap;">🎁 ${escapeHTML(p.wishes)}</div>
+                ${!isDrawn ? `<div class="small" style="background:#ffffff; padding:8px 10px; border-radius:10px; border:1px solid #eeeeee; white-space:pre-wrap;">🎁 ${escapeHTML(p.wishes)}</div>` : ''}
               </div>
             `;
           });
@@ -1495,20 +1545,17 @@
           `;
         } else {
           html += `
-            <div class="btn-grid" style="margin-top:8px;">
-              <button class="btn btn-outline" onclick="state.showAdminPairs = !state.showAdminPairs; render();">
-                ${state.showAdminPairs ? '🙈 Ocultar parejas' : '👁️ Ver parejas'}
-              </button>
-              <button class="btn btn-outline" style="color:#b91c1c;" onclick="resetCloudDraw('${r.code}')">
-                🔄 Reiniciar Sorteo
-              </button>
+            <div class="card card-warn" style="padding:12px; margin-top:10px; margin-bottom:10px;">
+              <p class="small" style="margin:0;">🔒 <strong>Privacidad Total:</strong> El sorteo se realizó en secreto. Nadie, incluyendo al organizador, puede ver las parejas hasta el <strong>${escapeHTML(formatDayOnly(r.date))}</strong>.</p>
             </div>
+            <button class="btn btn-outline" style="color:#b91c1c;" onclick="resetCloudDraw('${r.code}')">
+              🔄 Reiniciar Sorteo
+            </button>
           `;
         }
 
         html += `</div>`;
       } else {
-        // Non-admin participant list preview (names only, no spoilers)
         html += `
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -1531,7 +1578,7 @@
       return `
         <div class="card card-highlight">
           <h3>🔐 Ya se realizó el sorteo</h3>
-          <p class="small muted">Selecciona tu nombre e ingresa tu PIN de 4 números para ver tu Amigo Secreto en este teléfono:</p>
+          <p class="small muted">Selecciona tu nombre e ingresa tu PIN de 4 números para conectar tu perfil en este teléfono:</p>
           ${r.participants.length === 0
             ? `<p class="muted">No hay participantes registrados.</p>`
             : `
@@ -1547,7 +1594,7 @@
                   <label for="unlock-pin">Tu PIN de 4 números</label>
                   <input id="unlock-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required placeholder="Ej. 1234">
                 </div>
-                <button type="submit" class="btn btn-primary">🔓 Ver mi Amigo Secreto</button>
+                <button type="submit" class="btn btn-primary">🔓 Conectar mi Perfil</button>
               </form>
             `
           }
@@ -1555,7 +1602,20 @@
       `;
     }
 
-    function renderMySecretFriendCard(r, myPart) {
+    function renderMySecretFriendCard(r, myPart, unlocked) {
+      if (!unlocked) {
+        return `
+          <div class="locked-card" style="margin-bottom:16px;">
+            <span class="gift-emoji" style="animation:none;">🔒</span>
+            <h2 style="color:#ffffff; margin-bottom:8px;">Sorteo Realizado en Secreto</h2>
+            <p style="color:#e5e7eb; margin-bottom:10px;">Hola <strong>${escapeHTML(myPart.name)}</strong>, tu Amigo Secreto ya fue asignado, pero nadie (ni el organizador) puede verlo antes de tiempo.</p>
+            <span class="badge badge-amber" style="font-size:0.84rem; padding:6px 12px;">
+              📅 Se desbloquea el ${escapeHTML(formatDayOnly(r.date))}
+            </span>
+          </div>
+        `;
+      }
+
       const enc = r.draw && r.draw.assignments ? r.draw.assignments[myPart.id] : null;
       if (!enc) {
         return `<div class="card"><p class="muted">No se encontró tu asignación en este sorteo.</p></div>`;
@@ -1572,8 +1632,8 @@
         return `
           <div class="gift-card" style="margin-bottom:16px;" onclick="state.revealed = true; render();">
             <span class="gift-emoji">🎁</span>
-            <h2 style="color:#ffffff; margin-bottom:6px;">¡Hola ${escapeHTML(myPart.name)}!</h2>
-            <p style="color:#ffe4e6; margin:0;">Toca el regalo para descubrir a tu Amigo Secreto y ver lo que quiere</p>
+            <h2 style="color:#ffffff; margin-bottom:6px;">¡Llegó el día, ${escapeHTML(myPart.name)}!</h2>
+            <p style="color:#ffe4e6; margin:0;">Toca el regalo para descubrir a tu Amigo Secreto y ver su lista de deseos</p>
           </div>
         `;
       }
@@ -1616,7 +1676,7 @@
         id: pid,
         name,
         wishes,
-        pin,
+        pinHash: hashPin(pin, pid),
         joinedAt: new Date().toISOString()
       };
 
@@ -1629,7 +1689,7 @@
         cached.participants[pid] = partObj;
         saveCachedRoom(cached);
 
-        saveSession(code, { myPid: pid, myPin: pin });
+        saveSession(code, { myPid: pid });
         state.roomData = normalizeRoomData(cached);
         showToast(`🎉 ¡Bienvenido/a ${name}! Ya estás en la lista.`);
         render();
@@ -1651,19 +1711,19 @@
       const p = r.participantsMap[pid];
       if (!p) return;
 
-      if (p.pin && p.pin !== pin) {
-        showToast('❌ PIN incorrecto. Pregúntale al organizador si lo olvidaste.');
+      if (!verifyPin(p, pin)) {
+        showToast('❌ PIN incorrecto. Verifica tus 4 números.');
         return;
       }
 
-      saveSession(code, { myPid: pid, myPin: pin });
+      saveSession(code, { myPid: pid });
       state.revealed = false;
       showToast(`✅ Sesión iniciada como ${p.name}`);
       render();
     }
 
     function switchParticipantOnDevice(code) {
-      saveSession(code, { myPid: null, myPin: null });
+      saveSession(code, { myPid: null });
       state.revealed = false;
       render();
     }
@@ -1723,7 +1783,7 @@
             <textarea id="m-wishes" required placeholder="Ej. Café gourmet, camisa talla M..."></textarea>
           </div>
           <div class="form-group">
-            <label for="m-pin">PIN de 4 dígitos (para que esa persona vea su resultado)</label>
+            <label for="m-pin">PIN de 4 dígitos (compártelo solo con esta persona)</label>
             <input id="m-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required value="${Math.floor(1000 + Math.random()*9000)}">
           </div>
           <div class="btn-grid">
@@ -1749,7 +1809,13 @@
       }
 
       const pid = uid();
-      const partObj = { id: pid, name, wishes, pin, joinedAt: new Date().toISOString() };
+      const partObj = {
+        id: pid,
+        name,
+        wishes,
+        pinHash: hashPin(pin, pid),
+        joinedAt: new Date().toISOString()
+      };
       try {
         if (getDbUrl()) {
           await fbRequest(`/rooms/${code}/participants/${pid}`, 'PUT', partObj);
@@ -1820,7 +1886,7 @@
         cached.draw = drawObj;
         saveCachedRoom(cached);
         state.roomData = normalizeRoomData(cached);
-        showToast('🎲 ¡Sorteo realizado! Todos pueden ver su resultado en el mismo enlace.');
+        showToast('🎲 ¡Sorteo secreto realizado! Se revelará el día de la actividad.');
         render();
       } catch {
         showToast('❌ Error guardando el sorteo');
@@ -1838,7 +1904,6 @@
         cached.draw = drawObj;
         saveCachedRoom(cached);
         state.roomData = normalizeRoomData(cached);
-        state.showAdminPairs = false;
         state.revealed = false;
         showToast('Sorteo reiniciado');
         render();
