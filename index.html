@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amigo Secreto">
-  <meta name="description" content="Organiza tu Amigo Secreto en la nube entre varios teléfonos. Nadie ve el resultado hasta el día de la actividad.">
+  <meta name="description" content="Organiza tu Amigo Secreto en la nube. Cada participante ve su amigo secreto al instante, pero el administrador no ve las parejas hasta el día del evento.">
   <title>Amigo Secreto</title>
   <link id="dynamic-favicon" rel="icon" type="image/png" href="">
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
@@ -46,7 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -87,11 +86,7 @@
       flex-shrink: 0;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .db-dot {
       display: inline-flex;
@@ -123,7 +118,6 @@
 
     .icon-btn:active { transform: scale(0.94); }
 
-    /* Main */
     .app-main {
       max-width: 720px;
       margin: 0 auto;
@@ -144,10 +138,8 @@
       border-color: #fecdd3;
     }
 
-    .card-warn {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-    }
+    .card-warn { background: #fffbeb; border: 1.5px solid #fde68a; }
+    .card-lock { background: #f3f4f6; border: 1.5px solid #d1d5db; color: #374151; }
 
     h1, h2, h3 { margin: 0 0 8px; line-height: 1.25; color: var(--text); }
     h2 { font-size: 1.25rem; font-weight: 800; }
@@ -156,7 +148,6 @@
     .muted { color: var(--text-muted); font-size: 0.9rem; }
     .small { font-size: 0.82rem; }
 
-    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -170,9 +161,7 @@
     .badge-amber { background: var(--accent-light); color: #b45309; }
     .badge-green { background: var(--success-light); color: #047857; }
     .badge-rose { background: var(--primary-light); color: var(--primary-dark); }
-    .badge-gray { background: #e5e7eb; color: #374151; }
 
-    /* Forms */
     .form-group { margin-bottom: 14px; }
     label {
       display: block;
@@ -209,14 +198,8 @@
     }
 
     textarea { min-height: 88px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 115px; gap: 10px; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 115px;
-      gap: 10px;
-    }
-
-    /* Buttons */
     .btn {
       width: 100%;
       min-height: 46px;
@@ -236,37 +219,22 @@
 
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
     }
-
     .btn-whatsapp {
       background: #25d366;
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
     }
-
     .btn-secondary { background: var(--primary-light); color: var(--primary-dark); }
     .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid #e5e7eb; }
     .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; }
+    .btn-sm { min-height: 44px; padding: 8px 12px; font-size: 0.85rem; width: auto; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .btn-sm {
-      min-height: 44px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      width: auto;
-    }
-
-    .btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Progress Bar */
     .countdown-box {
       background: #fffbeb;
       border: 1.5px solid #fde68a;
@@ -274,7 +242,6 @@
       padding: 12px 14px;
       margin: 12px 0;
     }
-
     .countdown-top {
       display: flex;
       justify-content: space-between;
@@ -285,7 +252,6 @@
       color: #92400e;
       margin-bottom: 8px;
     }
-
     .progress-track {
       width: 100%;
       height: 12px;
@@ -294,16 +260,13 @@
       overflow: hidden;
       border: 1px solid #fde68a;
     }
-
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, #f59e0b, #e11d48);
       border-radius: 999px;
       transition: width 0.6s ease;
     }
-
     .progress-fill.done { background: linear-gradient(90deg, #10b981, #059669); }
-
     .countdown-sub {
       display: flex;
       justify-content: space-between;
@@ -315,21 +278,18 @@
       gap: 4px;
     }
 
-    /* Info Pills */
     .info-pills {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
       margin: 10px 0;
     }
-
     .info-pill {
       background: #f9fafb;
       border: 1px solid #f3f4f6;
       border-radius: 12px;
       padding: 10px 12px;
     }
-
     .info-pill-label {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -337,7 +297,6 @@
       color: var(--text-muted);
       font-weight: 700;
     }
-
     .info-pill-val { font-size: 0.96rem; font-weight: 800; margin-top: 2px; }
 
     .rules-box {
@@ -360,7 +319,6 @@
       border-radius: 14px;
       margin-bottom: 12px;
     }
-
     .room-code-big {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 1.4rem;
@@ -369,7 +327,6 @@
       color: #fde68a;
     }
 
-    /* Participant Items */
     .list-item {
       display: flex;
       flex-direction: column;
@@ -380,14 +337,12 @@
       border: 1px solid #ececec;
       margin-bottom: 10px;
     }
-
     .list-item-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
     .avatar {
       width: 36px;
       height: 36px;
@@ -401,7 +356,6 @@
       flex-shrink: 0;
     }
 
-    /* Gift Reveal & Locked Box */
     .gift-card {
       background: linear-gradient(145deg, #be123c, #e11d48);
       color: #ffffff;
@@ -411,26 +365,13 @@
       box-shadow: 0 10px 26px rgba(190, 18, 60, 0.3);
       cursor: pointer;
     }
-
     .gift-card:active { transform: scale(0.98); }
-
-    .locked-card {
-      background: linear-gradient(145deg, #1f2937, #374151);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.22);
-      border: 1.5px solid #4b5563;
-    }
-
     .gift-emoji {
       font-size: 3.5rem;
       display: block;
       margin-bottom: 8px;
       animation: bounce 2s infinite;
     }
-
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-7px); }
@@ -444,19 +385,16 @@
       text-align: center;
       animation: popIn 0.3s ease;
     }
-
     @keyframes popIn {
       from { transform: scale(0.93); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
-
     .secret-name {
       font-size: 1.75rem;
       font-weight: 900;
       color: var(--primary-dark);
       margin: 6px 0 12px;
     }
-
     .wishes-paper {
       background: #ffffff;
       border: 1.5px dashed #f59e0b;
@@ -467,7 +405,6 @@
       font-size: 0.96rem;
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -480,7 +417,6 @@
       border-top: 1px solid var(--border);
       padding: 6px 8px calc(6px + var(--safe-bottom));
     }
-
     .bottom-nav-inner {
       max-width: 720px;
       margin: 0 auto;
@@ -488,7 +424,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
-
     .nav-item {
       min-height: 50px;
       border: none;
@@ -505,13 +440,8 @@
       border-radius: 12px;
       cursor: pointer;
     }
+    .nav-item.active { color: var(--primary-dark); background: var(--primary-light); }
 
-    .nav-item.active {
-      color: var(--primary-dark);
-      background: var(--primary-light);
-    }
-
-    /* Toast & Modal */
     .toast {
       position: fixed;
       top: calc(74px + var(--safe-top));
@@ -531,7 +461,6 @@
       text-align: center;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .modal-backdrop {
@@ -545,9 +474,7 @@
       justify-content: center;
       padding: 12px;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal-sheet {
       width: 100%;
       max-width: 560px;
@@ -558,41 +485,25 @@
       padding: 20px 18px calc(20px + var(--safe-bottom));
       animation: slideUp 0.22s ease;
     }
-
     @keyframes slideUp {
       from { transform: translateY(30px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
-    .step-list {
-      padding-left: 18px;
-      margin: 8px 0 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-    }
+    .step-list { padding-left: 18px; margin: 8px 0 12px; font-size: 0.85rem; color: var(--text); }
     .step-list li { margin-bottom: 5px; }
 
-    .app-footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      padding: 12px 0 8px;
-    }
+    .app-footer { text-align: center; color: var(--text-muted); font-size: 0.78rem; padding: 12px 0 8px; }
 
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; }
-      .events-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
+      .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .events-grid .card { margin-bottom: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand" onclick="navigate('home')">
@@ -622,7 +533,6 @@
   <main id="app-root" class="app-main"></main>
   <div id="toast" class="toast"></div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-item active" data-nav="home" onclick="navigate('home')">
@@ -651,20 +561,14 @@
     </div>
   </nav>
 
-  <!-- Modal -->
   <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div id="modal-content" class="modal-sheet"></div>
   </div>
 
   <script>
-    // =========================================================================
-    // OPCIONAL: Pega aquí la URL de tu Firebase Realtime Database si deseas
-    // que ya venga preconfigurada para todos en GitHub Pages:
-    // Ejemplo: const DEFAULT_DB_URL = 'https://mi-amigo-secreto-default-rtdb.firebaseio.com';
-    // =========================================================================
     const DEFAULT_DB_URL = '';
 
-    const APP_VERSION = 'v2.1';
+    const APP_VERSION = 'v2.2';
     const STORAGE_DB_URL = 'as_firebase_url_v2';
     const STORAGE_ROOMS = 'as_rooms_cache_v2';
     const STORAGE_SESSIONS = 'as_my_sessions_v2';
@@ -676,7 +580,8 @@
       roomData: null,
       loadingRoom: false,
       revealed: false,
-      wasUnlocked: null,
+      showAdminPairs: false,
+      wasAdminUnlocked: null,
       lastSnapshot: ''
     };
 
@@ -726,7 +631,7 @@
         const manifest = {
           name: 'Amigo Secreto',
           short_name: 'Amigo Secreto',
-          description: 'Organiza tu Amigo Secreto en la nube. Nadie ve el resultado hasta el día del evento.',
+          description: 'Organiza tu Amigo Secreto en la nube entre varios teléfonos.',
           start_url: window.location.pathname || './',
           display: 'standalone',
           orientation: 'portrait',
@@ -802,9 +707,7 @@
       catch { return {}; }
     }
 
-    function getSession(code) {
-      return loadSessions()[code] || {};
-    }
+    function getSession(code) { return loadSessions()[code] || {}; }
 
     function saveSession(code, patch) {
       const all = loadSessions();
@@ -863,15 +766,13 @@
       });
     }
 
-    // Strict check: nobody can see Secret Friend until 00:00 of the activity day
-    function isRevealUnlocked(targetISO) {
+    function isEventDayReached(targetISO) {
       const target = new Date(targetISO);
       if (isNaN(target.getTime())) return false;
-      const unlockDayStart = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 0, 0, 0, 0).getTime();
-      return Date.now() >= unlockDayStart;
+      const dayStart = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 0, 0, 0, 0).getTime();
+      return Date.now() >= dayStart;
     }
 
-    // One-way PIN hash so not even the admin can read other users' PINs
     function hashPin(pin, salt = '') {
       const str = String(pin).trim() + ':' + String(salt);
       let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -888,11 +789,10 @@
     function verifyPin(part, inputPin) {
       if (!part) return false;
       if (part.pinHash) return part.pinHash === hashPin(inputPin, part.id);
-      if (part.pin) return part.pin === String(inputPin).trim(); // backward compatibility v2.0
+      if (part.pin) return part.pin === String(inputPin).trim();
       return false;
     }
 
-    // UTF-8 obfuscation for database & URL param
     function encodeText(str, key = SECRET_SALT) {
       const bytes = new TextEncoder().encode(str);
       const kBytes = new TextEncoder().encode(key);
@@ -1003,7 +903,6 @@
       }
     }
 
-    // Auto-sync room every 6 seconds without interrupting inputs
     setInterval(() => {
       if (state.view === 'room' && state.roomCode && getDbUrl()) {
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
@@ -1067,10 +966,9 @@
         fill.classList.toggle('done', info.done);
         el.querySelector('.js-cd-sub').textContent = info.remainingText;
       });
-      // Automatically unlock reveal card if midnight just passed
       if (state.view === 'room' && state.roomData) {
-        const unlockedNow = isRevealUnlocked(state.roomData.date);
-        if (state.wasUnlocked === false && unlockedNow === true) {
+        const unlockedNow = isEventDayReached(state.roomData.date);
+        if (state.wasAdminUnlocked === false && unlockedNow === true) {
           render();
         }
       }
@@ -1120,6 +1018,7 @@
       const clean = (code || '').trim().toUpperCase();
       state.roomCode = clean;
       state.revealed = false;
+      state.showAdminPairs = false;
       state.lastSnapshot = '';
       const cached = loadCachedRooms()[clean];
       state.roomData = cached ? normalizeRoomData(cached) : null;
@@ -1159,7 +1058,7 @@
       else if (state.view === 'room') html = renderRoomView();
       else html = renderHomeView();
 
-      html += `<footer class="app-footer">Amigo Secreto • ${APP_VERSION} • Secreto Garantizado hasta el Día</footer>`;
+      html += `<footer class="app-footer">Amigo Secreto • ${APP_VERSION} • Sorteo Justo y Privado</footer>`;
       root.innerHTML = html;
     }
 
@@ -1182,8 +1081,8 @@
 
       html += `
         <div class="card card-highlight">
-          <h2>🎁 Amigo Secreto Secreto</h2>
-          <p class="muted">Crea la sala con reglas, monto y fecha. Comparte <strong>un solo enlace</strong>: nadie (ni el organizador) podrá ver quién es su amigo secreto hasta el día de la actividad.</p>
+          <h2>🎁 Amigo Secreto</h2>
+          <p class="muted">Crea la sala con reglas, monto y fecha. Comparte <strong>un solo enlace</strong>: cada quien ve al instante a quién le tocó y su lista de deseos, pero el administrador no ve las parejas hasta el día del evento.</p>
           <div class="btn-grid" style="margin-top:12px;">
             <button class="btn btn-primary" onclick="navigate('create')">+ Crear Sala</button>
             <button class="btn btn-secondary" onclick="navigate('join')">🔑 Entrar con Código</button>
@@ -1204,7 +1103,6 @@
         rooms.forEach(r => {
           const sess = sessions[r.code] || {};
           const isDrawn = r.draw && r.draw.drawn;
-          const unlocked = isRevealUnlocked(r.date);
           const myPart = sess.myPid && r.participantsMap[sess.myPid];
           html += `
             <div class="card">
@@ -1213,8 +1111,8 @@
                   <h3 style="margin-bottom:2px;">${escapeHTML(r.name)}</h3>
                   <span class="small muted">Sala: <strong>${escapeHTML(r.code)}</strong> • ${r.participants.length} persona(s)</span>
                 </div>
-                <span class="badge ${isDrawn ? (unlocked ? 'badge-green' : 'badge-gray') : 'badge-rose'}">
-                  ${isDrawn ? (unlocked ? '🎁 ¡Revelable!' : '🔒 Bloqueado') : '📝 Abierto'}
+                <span class="badge ${isDrawn ? 'badge-green' : 'badge-rose'}">
+                  ${isDrawn ? '🎁 Sorteado' : '📝 Abierto'}
                 </span>
               </div>
               ${renderCountdownHTML(r.createdAt, r.date)}
@@ -1242,7 +1140,7 @@
       return `
         <div class="card">
           <h2>✨ Crear Nueva Sala</h2>
-          <p class="muted">Define una sola vez la actividad. El resultado permanecerá secreto para todos (incluso para ti) hasta el día elegido.</p>
+          <p class="muted">Define una sola vez las reglas, valor del regalo y fecha. Cuando realices el sorteo, nadie quedará sin amigo y tú como administrador no verás las parejas hasta la fecha del evento.</p>
 
           ${!getDbUrl() ? `
             <div class="card card-warn" style="padding:12px; margin-bottom:14px;">
@@ -1279,7 +1177,7 @@
 
             <div class="form-group">
               <label for="ev-rules">Reglas de la actividad</label>
-              <textarea id="ev-rules" required placeholder="Ej. 1. Regalo envuelto con nombre.&#10;2. Respetar el monto.&#10;3. Nadie sabrá su amigo secreto hasta el día del evento."></textarea>
+              <textarea id="ev-rules" required placeholder="Ej. 1. Regalo envuelto con nombre.&#10;2. Respetar el monto.&#10;3. No revelar quién eres hasta el intercambio."></textarea>
             </div>
 
             <button type="submit" id="btn-create-submit" class="btn btn-primary">🚀 Crear Sala y Obtener Enlace</button>
@@ -1366,7 +1264,7 @@
       await openRoom(raw);
     }
 
-    // --- 8. Unified Room View (Organizer & Participant) ---
+    // --- 8. Unified Room View ---
     function renderRoomView() {
       if (state.loadingRoom && !state.roomData) {
         return `
@@ -1391,8 +1289,8 @@
       const sess = getSession(r.code);
       const isAdmin = !!sess.isAdmin;
       const isDrawn = r.draw && r.draw.drawn;
-      const unlocked = isRevealUnlocked(r.date);
-      state.wasUnlocked = unlocked;
+      const adminPairsUnlocked = isEventDayReached(r.date);
+      state.wasAdminUnlocked = adminPairsUnlocked;
       const myPart = sess.myPid ? r.participantsMap[sess.myPid] : null;
       const shareUrl = getRoomShareUrl(r.code);
 
@@ -1408,8 +1306,8 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <h2>${escapeHTML(r.name)}</h2>
-            <span class="badge ${isDrawn ? (unlocked ? 'badge-green' : 'badge-gray') : 'badge-rose'}">
-              ${isDrawn ? (unlocked ? '🎁 ¡Revelable!' : '🔒 Bloqueado') : '📝 Abierto'}
+            <span class="badge ${isDrawn ? 'badge-green' : 'badge-rose'}">
+              ${isDrawn ? '🎁 Sorteado' : '📝 Abierto'}
             </span>
           </div>
 
@@ -1430,7 +1328,7 @@
         </div>
       `;
 
-      // --- PARTICIPANT SECTION ---
+      // Participant Section (always sees their own Secret Friend right after draw!)
       if (!myPart) {
         if (!isDrawn) {
           html += `
@@ -1447,7 +1345,7 @@
                   <textarea id="p-wishes" required placeholder="Ej. Velas aromáticas, chocolate amargo, tarjeta de regalo..."></textarea>
                 </div>
                 <div class="form-group">
-                  <label for="p-pin">PIN Secreto (4 números para proteger tu resultado)</label>
+                  <label for="p-pin">PIN Secreto (4 números para que solo tú veas tu resultado)</label>
                   <input id="p-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required placeholder="Ej. 1234">
                 </div>
                 <button type="submit" id="btn-join-submit" class="btn btn-primary">✅ Unirme a la Actividad</button>
@@ -1465,12 +1363,12 @@
                 <h3 style="margin:0;">✅ Estás dentro, ${escapeHTML(myPart.name)}</h3>
                 <button class="btn btn-outline btn-sm" onclick="openEditMyWishesModal('${r.code}', '${myPart.id}')">✏️ Editar deseos</button>
               </div>
-              <p class="small muted" style="margin-top:6px;">Cuando se realice el sorteo, tu Amigo Secreto quedará guardado en secreto hasta el día de la actividad.</p>
+              <p class="small muted" style="margin-top:6px;">Cuando el organizador realice el sorteo, aquí mismo podrás descubrir a quién te tocó y qué pidió.</p>
               <div style="background:#ffffff; padding:10px 12px; border-radius:12px; border:1px solid #fecdd3; font-size:0.9rem; white-space:pre-wrap;">🎁 <strong>Tu lista:</strong> ${escapeHTML(myPart.wishes)}</div>
             </div>
           `;
         } else {
-          html += renderMySecretFriendCard(r, myPart, unlocked);
+          html += renderMySecretFriendCard(r, myPart);
         }
 
         html += `
@@ -1482,10 +1380,10 @@
         `;
       }
 
-      // --- ORGANIZER PANEL (Zero Spoilers, No Admin Pair Viewer!) ---
+      // Organizer Panel (Admin pairs summary locked until event day!)
       if (isAdmin) {
         const waInvite = `🎁 ¡Te invito al Amigo Secreto "${r.name}"!\n\n💰 Valor del regalo: ${formatMoney(r.budget, r.currency)}\n📅 Fecha: ${formatDate(r.date)}\n\n👉 Abre este único enlace para anotar tu nombre y lo que quieres de regalo:\n${shareUrl}\n\n🔑 Código de sala: ${r.code}`;
-        const waDrawReady = `🎲 ¡Ya se realizó el sorteo de "${r.name}"!\n\n🔒 Por regla del juego, nadie (ni el organizador) podrá ver quién le tocó hasta el día de la actividad (${formatDayOnly(r.date)}).\n\n👉 Guarda este enlace para ver el conteo regresivo y descubrirlo ese día:\n${shareUrl}`;
+        const waDrawReady = `🎲 ¡Ya se realizó el sorteo de "${r.name}"!\n\n👉 Entra al mismo enlace en tu teléfono para ver a quién te tocó regalar y qué pidió en su lista de deseos:\n${shareUrl}`;
 
         html += `
           <div class="card">
@@ -1518,6 +1416,10 @@
           html += `<p class="muted" style="text-align:center; padding:10px 0;">Esperando que tus amigos abran el enlace y se anoten...</p>`;
         } else {
           r.participants.forEach(p => {
+            let decodedPair = null;
+            if (isDrawn && adminPairsUnlocked && state.showAdminPairs && r.draw.assignments && r.draw.assignments[p.id]) {
+              try { decodedPair = JSON.parse(decodeText(r.draw.assignments[p.id], r.code + '_' + p.id)); } catch {}
+            }
             html += `
               <div class="list-item">
                 <div class="list-item-header">
@@ -1525,7 +1427,10 @@
                     <div class="avatar">${escapeHTML(p.name.charAt(0).toUpperCase())}</div>
                     <div>
                       <strong>${escapeHTML(p.name)}</strong>
-                      <div class="small muted">${isDrawn ? '🔒 Amigo secreto asignado en secreto' : 'Lista de deseos registrada'}</div>
+                      ${decodedPair
+                        ? `<div class="small" style="color:var(--primary-dark);">→ Le tocó: <strong>${escapeHTML(decodedPair.sn)}</strong></div>`
+                        : `<div class="small muted">${isDrawn ? '🎁 Amigo secreto asignado' : 'Lista de deseos registrada'}</div>`
+                      }
                     </div>
                   </div>
                   ${!isDrawn ? `<button class="btn btn-outline btn-sm" onclick="removeParticipant('${r.code}', '${p.id}')">✕</button>` : ''}
@@ -1544,14 +1449,27 @@
             ${r.participants.length < 2 ? `<p class="small muted" style="text-align:center; margin-top:6px;">Se necesitan al menos 2 participantes para sortear.</p>` : ''}
           `;
         } else {
-          html += `
-            <div class="card card-warn" style="padding:12px; margin-top:10px; margin-bottom:10px;">
-              <p class="small" style="margin:0;">🔒 <strong>Privacidad Total:</strong> El sorteo se realizó en secreto. Nadie, incluyendo al organizador, puede ver las parejas hasta el <strong>${escapeHTML(formatDayOnly(r.date))}</strong>.</p>
-            </div>
-            <button class="btn btn-outline" style="color:#b91c1c;" onclick="resetCloudDraw('${r.code}')">
-              🔄 Reiniciar Sorteo
-            </button>
-          `;
+          if (!adminPairsUnlocked) {
+            html += `
+              <div class="card card-lock" style="padding:12px; margin-top:10px; margin-bottom:10px;">
+                <p class="small" style="margin:0;">🔒 <strong>Resumen de Administrador Bloqueado:</strong> Cada participante ya puede ver a quién le tocó en su teléfono, pero como administrador no podrás ver las parejas de los demás hasta el día del evento (<strong>${escapeHTML(formatDayOnly(r.date))}</strong>).</p>
+              </div>
+              <button class="btn btn-outline" style="color:#b91c1c;" onclick="resetCloudDraw('${r.code}')">
+                🔄 Reiniciar Sorteo
+              </button>
+            `;
+          } else {
+            html += `
+              <div class="btn-grid" style="margin-top:8px;">
+                <button class="btn btn-outline" onclick="state.showAdminPairs = !state.showAdminPairs; render();">
+                  ${state.showAdminPairs ? '🙈 Ocultar resumen' : '👁️ Ver resumen de parejas'}
+                </button>
+                <button class="btn btn-outline" style="color:#b91c1c;" onclick="resetCloudDraw('${r.code}')">
+                  🔄 Reiniciar Sorteo
+                </button>
+              </div>
+            `;
+          }
         }
 
         html += `</div>`;
@@ -1577,8 +1495,8 @@
     function renderSelectExistingParticipantCard(r) {
       return `
         <div class="card card-highlight">
-          <h3>🔐 Ya se realizó el sorteo</h3>
-          <p class="small muted">Selecciona tu nombre e ingresa tu PIN de 4 números para conectar tu perfil en este teléfono:</p>
+          <h3>🎁 ¡Ya se realizó el sorteo!</h3>
+          <p class="small muted">Selecciona tu nombre e ingresa tu PIN de 4 números para ver a quién te tocó y qué pidió:</p>
           ${r.participants.length === 0
             ? `<p class="muted">No hay participantes registrados.</p>`
             : `
@@ -1594,7 +1512,7 @@
                   <label for="unlock-pin">Tu PIN de 4 números</label>
                   <input id="unlock-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required placeholder="Ej. 1234">
                 </div>
-                <button type="submit" class="btn btn-primary">🔓 Conectar mi Perfil</button>
+                <button type="submit" class="btn btn-primary">🔓 Ver mi Amigo Secreto</button>
               </form>
             `
           }
@@ -1602,20 +1520,7 @@
       `;
     }
 
-    function renderMySecretFriendCard(r, myPart, unlocked) {
-      if (!unlocked) {
-        return `
-          <div class="locked-card" style="margin-bottom:16px;">
-            <span class="gift-emoji" style="animation:none;">🔒</span>
-            <h2 style="color:#ffffff; margin-bottom:8px;">Sorteo Realizado en Secreto</h2>
-            <p style="color:#e5e7eb; margin-bottom:10px;">Hola <strong>${escapeHTML(myPart.name)}</strong>, tu Amigo Secreto ya fue asignado, pero nadie (ni el organizador) puede verlo antes de tiempo.</p>
-            <span class="badge badge-amber" style="font-size:0.84rem; padding:6px 12px;">
-              📅 Se desbloquea el ${escapeHTML(formatDayOnly(r.date))}
-            </span>
-          </div>
-        `;
-      }
-
+    function renderMySecretFriendCard(r, myPart) {
       const enc = r.draw && r.draw.assignments ? r.draw.assignments[myPart.id] : null;
       if (!enc) {
         return `<div class="card"><p class="muted">No se encontró tu asignación en este sorteo.</p></div>`;
@@ -1632,8 +1537,8 @@
         return `
           <div class="gift-card" style="margin-bottom:16px;" onclick="state.revealed = true; render();">
             <span class="gift-emoji">🎁</span>
-            <h2 style="color:#ffffff; margin-bottom:6px;">¡Llegó el día, ${escapeHTML(myPart.name)}!</h2>
-            <p style="color:#ffe4e6; margin:0;">Toca el regalo para descubrir a tu Amigo Secreto y ver su lista de deseos</p>
+            <h2 style="color:#ffffff; margin-bottom:6px;">¡Hola ${escapeHTML(myPart.name)}!</h2>
+            <p style="color:#ffe4e6; margin:0;">Toca el regalo para descubrir a tu Amigo Secreto y ver qué pidió en su lista de deseos</p>
           </div>
         `;
       }
@@ -1643,7 +1548,7 @@
           <span class="badge badge-amber">🤫 ¡Shhh! Es un secreto</span>
           <p class="muted" style="margin-top:10px; margin-bottom:2px;">${escapeHTML(myPart.name)}, tu Amigo Secreto es:</p>
           <div class="secret-name">${escapeHTML(secret.sn)}</div>
-          <div style="text-align:left; font-size:0.86rem; font-weight:700; margin-bottom:6px; color:#92400e;">📝 Su lista de deseos:</div>
+          <div style="text-align:left; font-size:0.86rem; font-weight:700; margin-bottom:6px; color:#92400e;">📝 Lo que pidió (lista de deseos):</div>
           <div class="wishes-paper">${escapeHTML(secret.sw)}</div>
           <button class="btn btn-outline" style="margin-top:14px;" onclick="state.revealed = false; render();">
             🙈 Ocultar tarjeta
@@ -1652,7 +1557,7 @@
       `;
     }
 
-    // --- 9. Room Actions ---
+    // --- 9. Room Actions & Verified Derangement Algorithm ---
     async function handleParticipantJoin(e, code) {
       e.preventDefault();
       const name = document.getElementById('p-name').value.trim();
@@ -1851,28 +1756,77 @@
       }
     }
 
+    function verifyDrawIntegrity(givers, receivers) {
+      if (!Array.isArray(givers) || !Array.isArray(receivers)) return false;
+      if (givers.length < 2 || givers.length !== receivers.length) return false;
+      const giverIds = new Set(givers.map(g => g.id));
+      if (giverIds.size !== givers.length) return false;
+
+      const assignedReceiverIds = new Set();
+      for (let i = 0; i < givers.length; i++) {
+        const g = givers[i];
+        const rec = receivers[i];
+        if (!g || !rec || !rec.id) return false;
+        if (g.id === rec.id) return false;
+        if (!giverIds.has(rec.id)) return false;
+        if (assignedReceiverIds.has(rec.id)) return false;
+        assignedReceiverIds.add(rec.id);
+      }
+      return assignedReceiverIds.size === givers.length;
+    }
+
+    function generateGuaranteedDerangement(participants) {
+      const givers = [...participants];
+      const n = givers.length;
+      if (n < 2) return null;
+
+      let receivers = [...participants];
+
+      if (n === 2) {
+        receivers = [givers[1], givers[0]];
+      } else {
+        let found = false;
+        for (let attempt = 0; attempt < 100; attempt++) {
+          for (let i = n - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+          }
+          if (verifyDrawIntegrity(givers, receivers)) {
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          receivers = [...participants];
+          for (let i = n - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * i);
+            [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+          }
+        }
+      }
+
+      if (!verifyDrawIntegrity(givers, receivers)) {
+        throw new Error('DRAW_INTEGRITY_FAILED');
+      }
+      return { givers, receivers };
+    }
+
     async function runCloudDraw(code) {
       const r = state.roomData;
       if (!r || r.participants.length < 2) return;
 
-      const givers = [...r.participants];
-      let receivers = [...r.participants];
-      if (givers.length === 2) {
-        receivers = [givers[1], givers[0]];
-      } else {
-        let ok = false;
-        while (!ok) {
-          for (let i = receivers.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
-          }
-          ok = givers.every((g, i) => g.id !== receivers[i].id);
-        }
+      let result;
+      try {
+        result = generateGuaranteedDerangement(r.participants);
+      } catch (err) {
+        console.error(err);
+        showToast('❌ No se pudo verificar el sorteo. Intenta de nuevo.');
+        return;
       }
 
       const assignments = {};
-      givers.forEach((g, i) => {
-        const rec = receivers[i];
+      result.givers.forEach((g, i) => {
+        const rec = result.receivers[i];
         assignments[g.id] = encodeText(JSON.stringify({ sn: rec.name, sw: rec.wishes }), code + '_' + g.id);
       });
 
@@ -1886,7 +1840,8 @@
         cached.draw = drawObj;
         saveCachedRoom(cached);
         state.roomData = normalizeRoomData(cached);
-        showToast('🎲 ¡Sorteo secreto realizado! Se revelará el día de la actividad.');
+        state.showAdminPairs = false;
+        showToast('🎲 ¡Sorteo listo! Cada participante ya puede ver a quién le tocó.');
         render();
       } catch {
         showToast('❌ Error guardando el sorteo');
@@ -1894,7 +1849,7 @@
     }
 
     async function resetCloudDraw(code) {
-      if (!confirm('¿Reiniciar el sorteo?')) return;
+      if (!confirm('¿Reiniciar el sorteo? Se borrarán las asignaciones actuales.')) return;
       const drawObj = { drawn: false, assignments: {} };
       try {
         if (getDbUrl()) {
@@ -1904,6 +1859,7 @@
         cached.draw = drawObj;
         saveCachedRoom(cached);
         state.roomData = normalizeRoomData(cached);
+        state.showAdminPairs = false;
         state.revealed = false;
         showToast('Sorteo reiniciado');
         render();
@@ -2068,7 +2024,6 @@
       reader.readAsText(file);
     }
 
-    // Boot
     checkUrlOnLoad();
   </script>
 </body>
