@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amigo Secreto">
-  <meta name="description" content="Organiza tu Amigo Secreto entre varios teléfonos con listas de deseos, reglas, presupuesto y barra de progreso.">
+  <meta name="description" content="Organiza tu Amigo Secreto en la nube entre varios teléfonos con listas de deseos, reglas, presupuesto y barra de progreso.">
   <title>Amigo Secreto</title>
   <link id="dynamic-favicon" rel="icon" type="image/png" href="">
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
@@ -33,10 +33,7 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -76,6 +73,7 @@
       font-weight: 800;
       font-size: 1.15rem;
       letter-spacing: -0.02em;
+      cursor: pointer;
     }
 
     .brand-icon {
@@ -89,6 +87,27 @@
       flex-shrink: 0;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      cursor: pointer;
+      border: none;
+      min-height: 34px;
+    }
+
     .icon-btn {
       min-width: 44px;
       min-height: 44px;
@@ -100,22 +119,17 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s, background 0.15s;
     }
 
-    .icon-btn:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.28);
-    }
+    .icon-btn:active { transform: scale(0.94); }
 
-    /* Main Container */
+    /* Main */
     .app-main {
       max-width: 720px;
       margin: 0 auto;
       padding: 16px 16px calc(94px + var(--safe-bottom));
     }
 
-    /* Cards & Typography */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -130,15 +144,14 @@
       border-color: #fecdd3;
     }
 
-    h1, h2, h3 {
-      margin: 0 0 8px;
-      line-height: 1.25;
-      color: var(--text);
+    .card-warn {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
     }
 
+    h1, h2, h3 { margin: 0 0 8px; line-height: 1.25; color: var(--text); }
     h2 { font-size: 1.25rem; font-weight: 800; }
     h3 { font-size: 1.05rem; font-weight: 700; }
-
     p { margin: 0 0 10px; }
     .muted { color: var(--text-muted); font-size: 0.9rem; }
     .small { font-size: 0.82rem; }
@@ -152,16 +165,14 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+      white-space: nowrap;
     }
     .badge-amber { background: var(--accent-light); color: #b45309; }
     .badge-green { background: var(--success-light); color: #047857; }
     .badge-rose { background: var(--primary-light); color: var(--primary-dark); }
 
-    /* Forms & Touch Inputs */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
     label {
       display: block;
       font-size: 0.88rem;
@@ -172,13 +183,15 @@
 
     input[type="text"],
     input[type="number"],
+    input[type="tel"],
+    input[type="url"],
     input[type="datetime-local"],
     select,
     textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 14px;
-      font-size: 16px; /* Prevents iOS auto-zoom */
+      font-size: 16px;
       font-family: inherit;
       color: var(--text);
       background: #fafafa;
@@ -194,14 +207,11 @@
       background: #ffffff;
     }
 
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
+    textarea { min-height: 88px; resize: vertical; }
 
     .row-2 {
       display: grid;
-      grid-template-columns: 1fr 110px;
+      grid-template-columns: 1fr 115px;
       gap: 10px;
     }
 
@@ -220,8 +230,7 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.15s, background 0.15s;
-      text-decoration: none;
+      transition: transform 0.12s, opacity 0.15s;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -239,26 +248,14 @@
       box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
     }
 
-    .btn-secondary {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border: 1.5px solid #e5e7eb;
-    }
-
-    .btn-amber {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #ffffff;
-    }
+    .btn-secondary { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid #e5e7eb; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; }
 
     .btn-sm {
       min-height: 44px;
       padding: 8px 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       width: auto;
     }
 
@@ -268,7 +265,7 @@
       gap: 10px;
     }
 
-    /* Progress Bar Widget */
+    /* Progress Bar */
     .countdown-box {
       background: #fffbeb;
       border: 1.5px solid #fde68a;
@@ -304,9 +301,7 @@
       transition: width 0.6s ease;
     }
 
-    .progress-fill.done {
-      background: linear-gradient(90deg, #10b981, #059669);
-    }
+    .progress-fill.done { background: linear-gradient(90deg, #10b981, #059669); }
 
     .countdown-sub {
       display: flex;
@@ -315,12 +310,14 @@
       font-size: 0.78rem;
       color: #b45309;
       font-weight: 600;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
-    /* Info Grid inside Event */
+    /* Info Pills */
     .info-pills {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
       margin: 10px 0;
     }
@@ -333,19 +330,14 @@
     }
 
     .info-pill-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
       font-weight: 700;
     }
 
-    .info-pill-val {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
-    }
+    .info-pill-val { font-size: 0.96rem; font-weight: 800; margin-top: 2px; }
 
     .rules-box {
       background: #f9fafb;
@@ -357,7 +349,26 @@
       margin: 10px 0;
     }
 
-    /* Participant List */
+    .room-code-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111827;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .room-code-big {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #fde68a;
+    }
+
+    /* Participant Items */
     .list-item {
       display: flex;
       flex-direction: column;
@@ -389,7 +400,7 @@
       flex-shrink: 0;
     }
 
-    /* Secret Reveal Card */
+    /* Gift Reveal */
     .gift-card {
       background: linear-gradient(145deg, #be123c, #e11d48);
       color: #ffffff;
@@ -398,15 +409,12 @@
       text-align: center;
       box-shadow: 0 10px 26px rgba(190, 18, 60, 0.3);
       cursor: pointer;
-      transition: transform 0.2s;
-      position: relative;
-      overflow: hidden;
     }
 
     .gift-card:active { transform: scale(0.98); }
 
     .gift-emoji {
-      font-size: 3.6rem;
+      font-size: 3.5rem;
       display: block;
       margin-bottom: 8px;
       animation: bounce 2s infinite;
@@ -423,12 +431,12 @@
       border-radius: 20px;
       padding: 22px 18px;
       text-align: center;
-      animation: popIn 0.35s ease;
+      animation: popIn 0.3s ease;
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+      from { transform: scale(0.93); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
 
     .secret-name {
@@ -448,21 +456,7 @@
       font-size: 0.96rem;
     }
 
-    /* Code Box */
-    .code-preview {
-      background: #111827;
-      color: #fde68a;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      padding: 10px 12px;
-      border-radius: 10px;
-      word-break: break-all;
-      max-height: 76px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-    }
-
-    /* Bottom Navigation */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -506,7 +500,7 @@
       background: var(--primary-light);
     }
 
-    /* Toast */
+    /* Toast & Modal */
     .toast {
       position: fixed;
       top: calc(74px + var(--safe-top));
@@ -527,12 +521,8 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -563,7 +553,13 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    .hidden { display: none !important; }
+    .step-list {
+      padding-left: 18px;
+      margin: 8px 0 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .step-list li { margin-bottom: 5px; }
 
     .app-footer {
       text-align: center;
@@ -588,7 +584,7 @@
   <!-- Header -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand" onclick="navigate('home')" style="cursor:pointer;">
+      <div class="brand" onclick="navigate('home')">
         <div class="brand-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -599,19 +595,20 @@
         </div>
         <span>Amigo Secreto</span>
       </div>
-      <button class="icon-btn" onclick="openSettingsModal()" aria-label="Respaldo y Configuración">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </button>
+
+      <div class="header-actions">
+        <button id="header-db-pill" class="db-dot" onclick="openDatabaseModal()">☁️ Base de Datos</button>
+        <button class="icon-btn" onclick="openSettingsModal()" aria-label="Ajustes y Respaldo">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main id="app-root" class="app-main"></main>
-
-  <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
   <!-- Bottom Navigation -->
@@ -622,7 +619,7 @@
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           <polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
-        <span>Inicio</span>
+        <span>Mis Salas</span>
       </button>
       <button class="nav-item" data-nav="create" onclick="navigate('create')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -632,38 +629,47 @@
         </svg>
         <span>Crear</span>
       </button>
-      <button class="nav-item" data-nav="code" onclick="navigate('code')">
+      <button class="nav-item" data-nav="join" onclick="navigate('join')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
         </svg>
-        <span>Tengo Código</span>
+        <span>Entrar a Sala</span>
       </button>
     </div>
   </nav>
 
-  <!-- Modal Sheet -->
+  <!-- Modal -->
   <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div id="modal-content" class="modal-sheet"></div>
   </div>
 
   <script>
-    const APP_VERSION = 'v1.0';
-    const STORAGE_EVENTS = 'as_events_v1';
-    const STORAGE_PARTICIPATIONS = 'as_participations_v1';
-    const SECRET_KEY = 'AS2026_CR';
+    // =========================================================================
+    // OPCIONAL: Pega aquí la URL de tu Firebase Realtime Database si deseas
+    // que ya venga preconfigurada para todos en GitHub Pages:
+    // Ejemplo: const DEFAULT_DB_URL = 'https://mi-amigo-secreto-default-rtdb.firebaseio.com';
+    // =========================================================================
+    const DEFAULT_DB_URL = '';
+
+    const APP_VERSION = 'v2.0';
+    const STORAGE_DB_URL = 'as_firebase_url_v2';
+    const STORAGE_ROOMS = 'as_rooms_cache_v2';
+    const STORAGE_SESSIONS = 'as_my_sessions_v2'; // { [roomCode]: { isAdmin, adminPin, myPid, myPin } }
+    const SECRET_SALT = 'AS_CLOUD_2026';
 
     let state = {
       view: 'home',
-      selectedEventId: null,
-      selectedPartId: null,
-      activeInvite: null,
-      activeSecret: null,
-      revealedIds: {},
-      showAdminPairs: false
+      roomCode: null,
+      roomData: null,
+      loadingRoom: false,
+      revealed: false,
+      showAdminPairs: false,
+      lastSnapshot: ''
     };
 
-    // --- 1. PWA Dynamic Icon & Manifest Generation ---
+    // --- 1. PWA Dynamic Icon & Manifest ---
     (function initPWA() {
       const svgIcon = `
         <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
@@ -696,65 +702,114 @@
 
       img.onload = function () {
         const makePng = (size) => {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, size, size);
-          return canvas.toDataURL('image/png');
+          const c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          c.getContext('2d').drawImage(img, 0, 0, size, size);
+          return c.toDataURL('image/png');
         };
-
-        const icon192 = makePng(192);
-        const icon512 = makePng(512);
-
-        document.getElementById('dynamic-favicon').href = icon192;
-        document.getElementById('dynamic-apple-icon').href = icon512;
+        const i192 = makePng(192);
+        const i512 = makePng(512);
+        document.getElementById('dynamic-favicon').href = i192;
+        document.getElementById('dynamic-apple-icon').href = i512;
 
         const manifest = {
           name: 'Amigo Secreto',
           short_name: 'Amigo Secreto',
-          description: 'Organiza tu intercambio de Amigo Secreto entre varios teléfonos.',
+          description: 'Organiza tu Amigo Secreto en la nube entre varios teléfonos.',
           start_url: window.location.pathname || './',
           display: 'standalone',
           orientation: 'portrait',
           background_color: '#fff8f6',
           theme_color: '#be123c',
           icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: i512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
         };
-
-        const manBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        document.getElementById('dynamic-manifest').href = URL.createObjectURL(manBlob);
+        document.getElementById('dynamic-manifest').href = URL.createObjectURL(
+          new Blob([JSON.stringify(manifest)], { type: 'application/json' })
+        );
         URL.revokeObjectURL(svgUrl);
       };
       img.src = svgUrl;
     })();
 
     // --- 2. Storage & Helpers ---
-    function loadEvents() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_EVENTS)) || [];
-      } catch { return []; }
+    function normalizeDbUrl(url) {
+      let clean = (url || '').trim().replace(/\/+\.json$/i, '').replace(/\/+$/, '');
+      if (clean && !clean.startsWith('http')) clean = 'https://' + clean;
+      return clean;
     }
 
-    function saveEvents(events) {
-      localStorage.setItem(STORAGE_EVENTS, JSON.stringify(events));
+    function getDbUrl() {
+      const saved = localStorage.getItem(STORAGE_DB_URL);
+      return normalizeDbUrl(saved || DEFAULT_DB_URL);
     }
 
-    function loadParticipations() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_PARTICIPATIONS)) || [];
-      } catch { return []; }
+    function setDbUrl(url) {
+      const clean = normalizeDbUrl(url);
+      if (clean) localStorage.setItem(STORAGE_DB_URL, clean);
+      else localStorage.removeItem(STORAGE_DB_URL);
+      updateDbBadge();
     }
 
-    function saveParticipations(list) {
-      localStorage.setItem(STORAGE_PARTICIPATIONS, JSON.stringify(list));
+    function updateDbBadge() {
+      const pill = document.getElementById('header-db-pill');
+      if (!pill) return;
+      if (getDbUrl()) {
+        pill.textContent = '🟢 Nube Activa';
+        pill.style.background = 'rgba(16, 185, 129, 0.32)';
+      } else {
+        pill.textContent = '🟡 Sin Nube';
+        pill.style.background = 'rgba(245, 158, 11, 0.35)';
+      }
+    }
+
+    function loadCachedRooms() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_ROOMS)) || {}; }
+      catch { return {}; }
+    }
+
+    function saveCachedRoom(room) {
+      if (!room || !room.code) return;
+      const all = loadCachedRooms();
+      all[room.code] = room;
+      localStorage.setItem(STORAGE_ROOMS, JSON.stringify(all));
+    }
+
+    function deleteCachedRoom(code) {
+      const all = loadCachedRooms();
+      delete all[code];
+      localStorage.setItem(STORAGE_ROOMS, JSON.stringify(all));
+      const sess = loadSessions();
+      delete sess[code];
+      localStorage.setItem(STORAGE_SESSIONS, JSON.stringify(sess));
+    }
+
+    function loadSessions() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_SESSIONS)) || {}; }
+      catch { return {}; }
+    }
+
+    function getSession(code) {
+      return loadSessions()[code] || {};
+    }
+
+    function saveSession(code, patch) {
+      const all = loadSessions();
+      all[code] = Object.assign({}, all[code] || {}, patch);
+      localStorage.setItem(STORAGE_SESSIONS, JSON.stringify(all));
     }
 
     function uid() {
-      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
     }
 
     function escapeHTML(str) {
@@ -775,8 +830,7 @@
     }
 
     function formatMoney(amount, currency) {
-      const num = Number(amount) || 0;
-      return `${currency || '₡'}${num.toLocaleString('es-CR')}`;
+      return `${currency || '₡'}${(Number(amount) || 0).toLocaleString('es-CR')}`;
     }
 
     function formatDate(iso) {
@@ -789,79 +843,150 @@
       });
     }
 
-    function getBaseUrl() {
-      return window.location.origin + window.location.pathname;
-    }
-
-    // --- 3. Compact Obfuscated Token Encoding/Decoding ---
-    function encodeToken(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      const key = new TextEncoder().encode(SECRET_KEY);
-      const xored = new Uint8Array(bytes.length);
-      for (let i = 0; i < bytes.length; i++) {
-        xored[i] = bytes[i] ^ key[i % key.length];
-      }
+    // Lightweight UTF-8 obfuscation for database privacy & URL param
+    function encodeText(str, key = SECRET_SALT) {
+      const bytes = new TextEncoder().encode(str);
+      const kBytes = new TextEncoder().encode(key);
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ kBytes[i % kBytes.length];
       let bin = '';
-      for (let i = 0; i < xored.length; i++) {
-        bin += String.fromCharCode(xored[i]);
-      }
+      for (let i = 0; i < out.length; i++) bin += String.fromCharCode(out[i]);
       return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
-    function decodeToken(token) {
+    function decodeText(token, key = SECRET_SALT) {
       let b64 = token.trim().replace(/-/g, '+').replace(/_/g, '/');
       while (b64.length % 4) b64 += '=';
       const bin = atob(b64);
       const xored = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) {
-        xored[i] = bin.charCodeAt(i);
-      }
-      const key = new TextEncoder().encode(SECRET_KEY);
-      const bytes = new Uint8Array(xored.length);
-      for (let i = 0; i < xored.length; i++) {
-        bytes[i] = xored[i] ^ key[i % key.length];
-      }
-      return JSON.parse(new TextDecoder().decode(bytes));
+      for (let i = 0; i < bin.length; i++) xored[i] = bin.charCodeAt(i);
+      const kBytes = new TextEncoder().encode(key);
+      const out = new Uint8Array(xored.length);
+      for (let i = 0; i < xored.length; i++) out[i] = xored[i] ^ kBytes[i % kBytes.length];
+      return new TextDecoder().decode(out);
     }
 
-    // --- 4. Countdown Progress Bar Engine ---
+    // --- 3. Firebase Realtime Database REST Client ---
+    async function fbRequest(path, method = 'GET', body = null) {
+      const db = getDbUrl();
+      if (!db) throw new Error('NO_DB');
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (body !== null) opts.body = JSON.stringify(body);
+      const res = await fetch(`${db}${path}.json`, opts);
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
+      return await res.json();
+    }
+
+    function normalizeRoomData(raw) {
+      if (!raw) return null;
+      const participantsObj = raw.participants || {};
+      const participantsList = Object.values(participantsObj).sort((a, b) =>
+        (a.joinedAt || '').localeCompare(b.joinedAt || '')
+      );
+      return {
+        code: raw.code,
+        name: raw.name,
+        budget: raw.budget,
+        currency: raw.currency || '₡',
+        date: raw.date,
+        rules: raw.rules,
+        createdAt: raw.createdAt,
+        adminPin: raw.adminPin || '0000',
+        participantsMap: participantsObj,
+        participants: participantsList,
+        draw: raw.draw || { drawn: false, assignments: {} }
+      };
+    }
+
+    async function syncRoom(code, silent = false) {
+      const cleanCode = (code || '').trim().toUpperCase();
+      if (!cleanCode) return null;
+
+      if (!getDbUrl()) {
+        const local = loadCachedRooms()[cleanCode];
+        if (local) {
+          state.roomData = normalizeRoomData(local);
+          return state.roomData;
+        }
+        return null;
+      }
+
+      if (!silent) {
+        state.loadingRoom = true;
+        render();
+      }
+
+      try {
+        const raw = await fbRequest(`/rooms/${cleanCode}`, 'GET');
+        state.loadingRoom = false;
+        if (!raw) {
+          if (!silent) showToast('⚠️ No se encontró ninguna sala con ese código');
+          return null;
+        }
+        const norm = normalizeRoomData(raw);
+        const snap = JSON.stringify(norm);
+        saveCachedRoom(raw);
+
+        if (snap !== state.lastSnapshot || !silent) {
+          state.lastSnapshot = snap;
+          state.roomData = norm;
+          render();
+        }
+        return norm;
+      } catch (err) {
+        state.loadingRoom = false;
+        if (!silent) {
+          console.error(err);
+          const cached = loadCachedRooms()[cleanCode];
+          if (cached) {
+            state.roomData = normalizeRoomData(cached);
+            showToast('📡 Sin conexión: mostrando copia guardada');
+            render();
+            return state.roomData;
+          }
+          showToast('❌ Error conectando con la base de datos');
+          render();
+        }
+        return null;
+      }
+    }
+
+    // Auto-sync room every 6 seconds when viewing a room (without interrupting typing!)
+    setInterval(() => {
+      if (state.view === 'room' && state.roomCode && getDbUrl()) {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+        syncRoom(state.roomCode, true);
+      }
+    }, 6000);
+
+    // --- 4. Countdown Progress Bar ---
     function computeCountdown(createdISO, targetISO) {
       const now = Date.now();
       const start = new Date(createdISO).getTime() || (now - 86400000);
       const target = new Date(targetISO).getTime();
-      if (isNaN(target)) {
-        return { pct: 0, label: 'Fecha por definir', remainingText: '', done: false };
-      }
+      if (isNaN(target)) return { pct: 0, label: 'Fecha por definir', remainingText: '', done: false };
       const total = Math.max(1, target - start);
       const elapsed = Math.max(0, now - start);
       const remaining = target - now;
 
       if (remaining <= 0) {
-        return {
-          pct: 100,
-          label: '¡Llegó el día de la actividad!',
-          remainingText: '100% completado',
-          done: true
-        };
+        return { pct: 100, label: '¡Llegó el día de la actividad!', remainingText: '100% completado', done: true };
       }
 
       const pct = Math.min(99, Math.max(2, Math.round((elapsed / total) * 100)));
       const days = Math.floor(remaining / 86400000);
       const hours = Math.floor((remaining % 86400000) / 3600000);
       const mins = Math.floor((remaining % 3600000) / 60000);
-
-      let parts = [];
+      const parts = [];
       if (days > 0) parts.push(`${days} día${days === 1 ? '' : 's'}`);
       if (hours > 0 || days > 0) parts.push(`${hours} h`);
       parts.push(`${mins} min`);
 
-      return {
-        pct,
-        label: `Faltan ${parts.join(' • ')}`,
-        remainingText: `${pct}% del tiempo transcurrido`,
-        done: false
-      };
+      return { pct, label: `Faltan ${parts.join(' • ')}`, remainingText: `${pct}% del tiempo transcurrido`, done: false };
     }
 
     function renderCountdownHTML(createdISO, targetISO) {
@@ -869,7 +994,7 @@
       return `
         <div class="countdown-box js-countdown" data-created="${escapeHTML(createdISO)}" data-target="${escapeHTML(targetISO)}">
           <div class="countdown-top">
-            <span class="js-cd-label">⏳ ${escapeHTML(info.label)}</span>
+            <span class="js-cd-label">${info.done ? '🎉 ' : '⏳ '}${escapeHTML(info.label)}</span>
             <span class="js-cd-pct">${info.pct}%</span>
           </div>
           <div class="progress-track">
@@ -883,7 +1008,7 @@
       `;
     }
 
-    function refreshAllCountdowns() {
+    setInterval(() => {
       document.querySelectorAll('.js-countdown').forEach(el => {
         const info = computeCountdown(el.dataset.created, el.dataset.target);
         el.querySelector('.js-cd-label').textContent = (info.done ? '🎉 ' : '⏳ ') + info.label;
@@ -893,11 +1018,20 @@
         fill.classList.toggle('done', info.done);
         el.querySelector('.js-cd-sub').textContent = info.remainingText;
       });
-    }
-    setInterval(refreshAllCountdowns, 15000);
+    }, 15000);
 
-    // --- 5. Sharing Utilities ---
-    async function copyText(text, label = 'Copiado al portapapeles') {
+    // --- 5. Sharing & Clipboard ---
+    function getRoomShareUrl(code) {
+      const base = window.location.origin + window.location.pathname;
+      const db = getDbUrl();
+      // If user configured DB in settings (not hardcoded in index.html), include db param so friends don't configure anything
+      if (db && db !== normalizeDbUrl(DEFAULT_DB_URL)) {
+        return `${base}?sala=${encodeURIComponent(code)}&db=${encodeURIComponent(encodeText(db))}`;
+      }
+      return `${base}?sala=${encodeURIComponent(code)}`;
+    }
+
+    async function copyText(text, label = 'Copiado') {
       try {
         await navigator.clipboard.writeText(text);
         showToast('✅ ' + label);
@@ -912,12 +1046,11 @@
       }
     }
 
-    function shareWhatsApp(message) {
-      const url = 'https://wa.me/?text=' + encodeURIComponent(message);
-      window.open(url, '_blank');
+    function shareWhatsApp(msg) {
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
     }
 
-    // --- 6. Navigation & Incoming Links/Codes ---
+    // --- 6. Navigation & Boot ---
     function navigate(view, extra = {}) {
       state.view = view;
       Object.assign(state, extra);
@@ -928,249 +1061,114 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function processIncomingInput(rawInput) {
-      const txt = (rawInput || '').trim();
-      if (!txt) {
-        showToast('Pega un enlace o código válido');
-        return false;
-      }
+    async function openRoom(code) {
+      const clean = (code || '').trim().toUpperCase();
+      state.roomCode = clean;
+      state.revealed = false;
+      state.showAdminPairs = false;
+      state.lastSnapshot = '';
+      const cached = loadCachedRooms()[clean];
+      state.roomData = cached ? normalizeRoomData(cached) : null;
+      navigate('room');
+      await syncRoom(clean, false);
+    }
 
-      let type = null;
-      let token = null;
+    async function checkUrlOnLoad() {
+      updateDbBadge();
+      const params = new URLSearchParams(window.location.search);
+      const dbParam = params.get('db');
+      const salaParam = params.get('sala');
 
-      // Extract from URL or prefixed code
-      try {
-        if (txt.includes('http://') || txt.includes('https://') || txt.includes('?')) {
-          const match = txt.match(/[?&](invite|reg|sec)=([A-Za-z0-9\-_]+)/);
-          if (match) {
-            type = match[1];
-            token = match[2];
-          }
-        }
-      } catch {}
-
-      if (!token) {
-        const prefixMatch = txt.match(/^(INV|REG|SEC):([A-Za-z0-9\-_]+)/i);
-        if (prefixMatch) {
-          const p = prefixMatch[1].toUpperCase();
-          type = p === 'INV' ? 'invite' : (p === 'REG' ? 'reg' : 'sec');
-          token = prefixMatch[2];
-        }
-      }
-
-      if (!token) {
-        // Attempt raw decode
+      if (dbParam) {
         try {
-          const test = decodeToken(txt);
-          if (test && test.t) {
-            token = txt;
-            type = test.t === 'inv' ? 'invite' : (test.t === 'reg' ? 'reg' : 'sec');
-          }
+          const decodedDb = decodeText(dbParam);
+          if (decodedDb.startsWith('http')) setDbUrl(decodedDb);
         } catch {}
       }
 
-      if (!token) {
-        showToast('❌ No se reconoció el enlace o código');
-        return false;
-      }
-
-      try {
-        const payload = decodeToken(token);
-
-        if (payload.t === 'inv' || type === 'invite') {
-          state.activeInvite = {
-            id: payload.id,
-            name: payload.n,
-            rules: payload.r,
-            budget: payload.b,
-            currency: payload.c,
-            date: payload.d,
-            createdAt: payload.cr
-          };
-          navigate('register');
-          return true;
-        }
-
-        if (payload.t === 'reg' || type === 'reg') {
-          const events = loadEvents();
-          const ev = events.find(e => e.id === payload.eid);
-          if (!ev) {
-            showToast('⚠️ Esta respuesta pertenece a una actividad que no está en este teléfono.');
-            return false;
-          }
-          if (ev.drawn) {
-            showToast('⚠️ Esta actividad ya fue sorteada. Reinicia el sorteo si deseas agregar a ' + payload.n);
-            navigate('event-detail', { selectedEventId: ev.id });
-            return false;
-          }
-
-          const existingIdx = ev.participants.findIndex(
-            p => p.id === payload.pid || p.name.trim().toLowerCase() === payload.n.trim().toLowerCase()
-          );
-
-          if (existingIdx >= 0) {
-            ev.participants[existingIdx].name = payload.n;
-            ev.participants[existingIdx].wishes = payload.w;
-            showToast(`✅ Se actualizó a ${payload.n}`);
-          } else {
-            ev.participants.push({
-              id: payload.pid || uid(),
-              name: payload.n,
-              wishes: payload.w,
-              addedAt: new Date().toISOString()
-            });
-            showToast(`🎉 ¡${payload.n} se unió a "${ev.name}"!`);
-          }
-          saveEvents(events);
-          navigate('event-detail', { selectedEventId: ev.id });
-          return true;
-        }
-
-        if (payload.t === 'sec' || type === 'sec') {
-          const parts = loadParticipations();
-          let record = parts.find(p => p.eventId === payload.eid && p.receiverName === payload.rn);
-          const newRecord = {
-            id: record ? record.id : uid(),
-            eventId: payload.eid,
-            eventName: payload.en,
-            rules: payload.r,
-            budget: payload.b,
-            currency: payload.c,
-            date: payload.d,
-            createdAt: payload.cr,
-            receiverName: payload.rn,
-            secretName: payload.sn,
-            secretWishes: payload.sw,
-            status: 'drawn',
-            updatedAt: new Date().toISOString()
-          };
-
-          if (record) {
-            Object.assign(record, newRecord);
-          } else {
-            parts.unshift(newRecord);
-          }
-          saveParticipations(parts);
-          showToast(`🎁 ¡Recibiste tu Amigo Secreto para "${payload.en}"!`);
-          navigate('reveal', { selectedPartId: newRecord.id });
-          return true;
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('❌ El código está incompleto o dañado');
-        return false;
-      }
-
-      return false;
-    }
-
-    function checkUrlParamsOnLoad() {
-      const params = new URLSearchParams(window.location.search);
-      const inv = params.get('invite');
-      const reg = params.get('reg');
-      const sec = params.get('sec');
-
-      if (inv || reg || sec) {
-        const key = inv ? 'INV:' + inv : (reg ? 'REG:' + reg : 'SEC:' + sec);
+      if (salaParam) {
         window.history.replaceState({}, '', window.location.pathname);
-        processIncomingInput(key);
+        await openRoom(salaParam);
       } else {
         render();
       }
     }
 
-    // --- 7. Views Rendering ---
+    // --- 7. Render Views ---
     function render() {
       const root = document.getElementById('app-root');
       let html = '';
 
       if (state.view === 'home') html = renderHomeView();
       else if (state.view === 'create') html = renderCreateView();
-      else if (state.view === 'code') html = renderCodeView();
-      else if (state.view === 'event-detail') html = renderEventDetailView();
-      else if (state.view === 'register') html = renderRegisterView();
-      else if (state.view === 'reveal') html = renderRevealView();
+      else if (state.view === 'join') html = renderJoinView();
+      else if (state.view === 'room') html = renderRoomView();
       else html = renderHomeView();
 
-      html += `<footer class="app-footer">Amigo Secreto • ${APP_VERSION} • 100% Privado en tu dispositivo</footer>`;
+      html += `<footer class="app-footer">Amigo Secreto • ${APP_VERSION} • Sincronización en la Nube</footer>`;
       root.innerHTML = html;
     }
 
     function renderHomeView() {
-      const events = loadEvents();
-      const parts = loadParticipations();
+      const hasDb = !!getDbUrl();
+      const rooms = Object.values(loadCachedRooms()).map(normalizeRoomData).filter(Boolean);
+      const sessions = loadSessions();
 
-      let html = `
+      let html = '';
+
+      if (!hasDb) {
+        html += `
+          <div class="card card-warn">
+            <h3>☁️ Conecta tu Base de Datos (1 sola vez)</h3>
+            <p class="small">Para que tus amigos se anoten desde sus teléfonos <strong>sin devolverte códigos</strong>, conecta una base de datos gratuita de Firebase en 2 minutos.</p>
+            <button class="btn btn-amber" onclick="openDatabaseModal()">⚡ Configurar Base de Datos</button>
+          </div>
+        `;
+      }
+
+      html += `
         <div class="card card-highlight">
-          <h2>🎁 ¡Organiza tu Amigo Secreto!</h2>
-          <p class="muted">Crea la actividad con reglas, monto y fecha; comparte el código para que cada persona envíe su lista de deseos desde su teléfono y reparte los amigos secretos.</p>
+          <h2>🎁 Amigo Secreto Fácil</h2>
+          <p class="muted">Crea la sala con las reglas, monto y fecha. Comparte <strong>un solo enlace</strong>: tus amigos anotan lo que quieren y ahí mismo descubren su Amigo Secreto tras el sorteo.</p>
           <div class="btn-grid" style="margin-top:12px;">
-            <button class="btn btn-primary" onclick="navigate('create')">+ Crear Actividad</button>
-            <button class="btn btn-secondary" onclick="navigate('code')">🔗 Tengo un Código</button>
+            <button class="btn btn-primary" onclick="navigate('create')">+ Crear Sala</button>
+            <button class="btn btn-secondary" onclick="navigate('join')">🔑 Entrar con Código</button>
           </div>
         </div>
       `;
 
-      // Participations received
-      html += `<h3 style="margin: 18px 0 10px;">🎄 Mis Participaciones (${parts.length})</h3>`;
-      if (parts.length === 0) {
-        html += `
-          <div class="card">
-            <p class="muted" style="margin:0;">Aún no participas en ninguna actividad. Cuando alguien te envíe un enlace de invitación o tu Amigo Secreto, aparecerá aquí.</p>
-          </div>
-        `;
-      } else {
-        html += `<div class="events-grid">`;
-        parts.forEach(p => {
-          const isDrawn = p.status === 'drawn';
-          html += `
-            <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <div>
-                  <h3 style="margin-bottom:2px;">${escapeHTML(p.eventName)}</h3>
-                  <span class="small muted">Participando como: <strong>${escapeHTML(p.receiverName)}</strong></span>
-                </div>
-                <span class="badge ${isDrawn ? 'badge-green' : 'badge-amber'}">
-                  ${isDrawn ? '🎁 Listo' : '⏳ Esperando'}
-                </span>
-              </div>
-              ${renderCountdownHTML(p.createdAt, p.date)}
-              <div style="display:flex; gap:8px; margin-top:8px;">
-                <button class="btn ${isDrawn ? 'btn-primary' : 'btn-outline'}" onclick="navigate('reveal', { selectedPartId: '${p.id}' })">
-                  ${isDrawn ? '👀 Ver mi Amigo Secreto' : '📋 Ver Detalles y Respuesta'}
-                </button>
-              </div>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
+      html += `<h3 style="margin:18px 0 10px;">📋 Mis Salas (${rooms.length})</h3>`;
 
-      // Organized events
-      html += `<h3 style="margin: 20px 0 10px;">👑 Actividades que Organizo (${events.length})</h3>`;
-      if (events.length === 0) {
+      if (rooms.length === 0) {
         html += `
           <div class="card">
-            <p class="muted" style="margin:0;">No has creado actividades todavía. Toca <strong>"+ Crear Actividad"</strong> para empezar.</p>
+            <p class="muted" style="margin:0;">Aún no tienes salas guardadas. Toca <strong>"+ Crear Sala"</strong> para organizar una o abre el enlace que te enviaron por WhatsApp.</p>
           </div>
         `;
       } else {
         html += `<div class="events-grid">`;
-        events.forEach(ev => {
+        rooms.forEach(r => {
+          const sess = sessions[r.code] || {};
+          const isDrawn = r.draw && r.draw.drawn;
+          const myPart = sess.myPid && r.participantsMap[sess.myPid];
           html += `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                 <div>
-                  <h3 style="margin-bottom:2px;">${escapeHTML(ev.name)}</h3>
-                  <span class="small muted">${ev.participants.length} participante(s) • ${formatMoney(ev.budget, ev.currency)}</span>
+                  <h3 style="margin-bottom:2px;">${escapeHTML(r.name)}</h3>
+                  <span class="small muted">Sala: <strong>${escapeHTML(r.code)}</strong> • ${r.participants.length} persona(s)</span>
                 </div>
-                <span class="badge ${ev.drawn ? 'badge-green' : 'badge-rose'}">
-                  ${ev.drawn ? '✅ Sorteado' : '📝 Abierto'}
+                <span class="badge ${isDrawn ? 'badge-green' : 'badge-rose'}">
+                  ${isDrawn ? '🎁 Sorteado' : '📝 Abierto'}
                 </span>
               </div>
-              ${renderCountdownHTML(ev.createdAt, ev.date)}
-              <button class="btn btn-secondary" onclick="navigate('event-detail', { selectedEventId: '${ev.id}', showAdminPairs: false })">
-                ⚙️ Administrar Actividad
+              ${renderCountdownHTML(r.createdAt, r.date)}
+              <div class="small muted" style="margin-bottom:10px;">
+                ${sess.isAdmin ? '👑 Eres el organizador' : ''}
+                ${myPart ? (sess.isAdmin ? ' • ' : '') + '🙋 Participando como <strong>' + escapeHTML(myPart.name) + '</strong>' : ''}
+              </div>
+              <button class="btn btn-secondary" onclick="openRoom('${escapeHTML(r.code)}')">
+                🚪 Abrir Sala
               </button>
             </div>
           `;
@@ -1188,13 +1186,19 @@
 
       return `
         <div class="card">
-          <h2>✨ Nueva Actividad</h2>
-          <p class="muted">Define una sola vez los detalles, el valor del regalo, las reglas y la fecha del intercambio.</p>
+          <h2>✨ Crear Nueva Sala</h2>
+          <p class="muted">Define una sola vez la actividad. Todos se unirán a este mismo lugar.</p>
 
-          <form onsubmit="handleCreateEvent(event)">
+          ${!getDbUrl() ? `
+            <div class="card card-warn" style="padding:12px; margin-bottom:14px;">
+              <span class="small">⚠️ Aún no conectas Firebase. Si creas la sala ahora, solo funcionará en este teléfono. <a href="#" onclick="event.preventDefault(); openDatabaseModal();" style="color:#be123c; font-weight:700;">Conectar ahora</a></span>
+            </div>
+          ` : ''}
+
+          <form onsubmit="handleCreateRoom(event)">
             <div class="form-group">
               <label for="ev-name">Nombre de la actividad</label>
-              <input id="ev-name" type="text" required placeholder="Ej. Amigo Secreto Oficina 2026">
+              <input id="ev-name" type="text" required placeholder="Ej. Navidad Familia 2026">
             </div>
 
             <div class="row-2">
@@ -1220,238 +1224,302 @@
 
             <div class="form-group">
               <label for="ev-rules">Reglas de la actividad</label>
-              <textarea id="ev-rules" required placeholder="Ej. 1. Regalo envuelto con nombre.&#10;2. Respetar el monto máximo.&#10;3. No revelar quién eres hasta el día del evento."></textarea>
+              <textarea id="ev-rules" required placeholder="Ej. 1. Regalo envuelto con nombre.&#10;2. Respetar el monto.&#10;3. No revelar quién eres hasta el intercambio."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">🚀 Crear Actividad y Generar Código</button>
+            <button type="submit" id="btn-create-submit" class="btn btn-primary">🚀 Crear Sala y Obtener Enlace</button>
           </form>
         </div>
       `;
     }
 
-    function handleCreateEvent(e) {
+    async function handleCreateRoom(e) {
       e.preventDefault();
-      const name = document.getElementById('ev-name').value.trim();
-      const budget = document.getElementById('ev-budget').value;
-      const currency = document.getElementById('ev-currency').value;
-      const dateVal = document.getElementById('ev-date').value;
-      const rules = document.getElementById('ev-rules').value.trim();
+      const btn = document.getElementById('btn-create-submit');
+      btn.disabled = true;
+      btn.textContent = '⏳ Creando sala...';
 
-      const targetDate = new Date(dateVal);
-      if (isNaN(targetDate.getTime())) {
-        showToast('Selecciona una fecha válida');
-        return;
-      }
-
-      const newEvent = {
-        id: uid(),
-        name,
-        budget: Number(budget),
-        currency,
-        date: targetDate.toISOString(),
-        rules,
+      const code = generateRoomCode();
+      const adminPin = String(Math.floor(1000 + Math.random() * 9000));
+      const roomObj = {
+        code,
+        name: document.getElementById('ev-name').value.trim(),
+        budget: Number(document.getElementById('ev-budget').value),
+        currency: document.getElementById('ev-currency').value,
+        date: new Date(document.getElementById('ev-date').value).toISOString(),
+        rules: document.getElementById('ev-rules').value.trim(),
         createdAt: new Date().toISOString(),
-        participants: [],
-        drawn: false,
-        assignments: []
+        adminPin,
+        participants: {},
+        draw: { drawn: false, assignments: {} }
       };
 
-      const events = loadEvents();
-      events.unshift(newEvent);
-      saveEvents(events);
-      showToast('🎉 ¡Actividad creada! Comparte el enlace con los participantes.');
-      navigate('event-detail', { selectedEventId: newEvent.id, showAdminPairs: false });
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}`, 'PUT', roomObj);
+          showToast('🎉 ¡Sala creada en la nube!');
+        } else {
+          showToast('📱 Sala creada localmente (sin nube)');
+        }
+        saveCachedRoom(roomObj);
+        saveSession(code, { isAdmin: true, adminPin });
+        state.roomCode = code;
+        state.roomData = normalizeRoomData(roomObj);
+        state.lastSnapshot = JSON.stringify(state.roomData);
+        navigate('room');
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false;
+        btn.textContent = '🚀 Crear Sala y Obtener Enlace';
+        showToast('❌ No se pudo guardar en Firebase. Revisa tus reglas o URL.');
+      }
     }
 
-    function renderCodeView() {
+    function renderJoinView() {
       return `
         <div class="card">
-          <h2>🔗 Canjear Enlace o Código</h2>
-          <p class="muted">Pega aquí cualquier enlace o código que te enviaron por WhatsApp (Invitación <code>INV:...</code>, Registro de participante <code>REG:...</code> o tu Amigo Secreto <code>SEC:...</code>).</p>
-          <div class="form-group">
-            <label for="paste-code-input">Enlace o código</label>
-            <textarea id="paste-code-input" placeholder="Pega aquí el enlace completo o el código INV:... / REG:... / SEC:..."></textarea>
-          </div>
-          <button class="btn btn-primary" onclick="processIncomingInput(document.getElementById('paste-code-input').value)">
-            📥 Procesar Código
-          </button>
-        </div>
-
-        <div class="card">
-          <h3>¿Cómo funciona entre varios teléfonos?</h3>
-          <p class="small muted">1. <strong>El organizador</strong> crea la actividad una vez y comparte el enlace de invitación.</p>
-          <p class="small muted">2. <strong>Cada participante</strong> abre el enlace en su teléfono, escribe su nombre y qué desea de regalo, y devuelve su código al organizador.</p>
-          <p class="small muted" style="margin-bottom:0;">3. <strong>El organizador</strong> sortea y envía a cada persona su enlace privado con su Amigo Secreto y barra de cuenta regresiva.</p>
+          <h2>🔑 Entrar a una Sala</h2>
+          <p class="muted">Escribe el código de 6 letras de la sala o pega el enlace que te enviaron.</p>
+          <form onsubmit="handleJoinByCode(event)">
+            <div class="form-group">
+              <label for="join-code-input">Código de Sala o Enlace</label>
+              <input id="join-code-input" type="text" required placeholder="Ej. K7M9P2 o https://...">
+            </div>
+            <button type="submit" class="btn btn-primary">🚪 Entrar a la Sala</button>
+          </form>
         </div>
       `;
     }
 
-    function renderEventDetailView() {
-      const events = loadEvents();
-      const ev = events.find(e => e.id === state.selectedEventId);
-      if (!ev) {
-        return `<div class="card"><p>Actividad no encontrada.</p><button class="btn btn-primary" onclick="navigate('home')">Volver</button></div>`;
+    async function handleJoinByCode(e) {
+      e.preventDefault();
+      const raw = document.getElementById('join-code-input').value.trim();
+      if (!raw) return;
+
+      if (raw.includes('http') || raw.includes('sala=')) {
+        try {
+          const url = new URL(raw);
+          const dbP = url.searchParams.get('db');
+          const salaP = url.searchParams.get('sala');
+          if (dbP) setDbUrl(decodeText(dbP));
+          if (salaP) {
+            await openRoom(salaP);
+            return;
+          }
+        } catch {}
+      }
+      await openRoom(raw);
+    }
+
+    // --- 8. Unified Room View (Organizer & Participant) ---
+    function renderRoomView() {
+      if (state.loadingRoom && !state.roomData) {
+        return `
+          <div class="card" style="text-align:center; padding:36px 18px;">
+            <h3>⏳ Cargando sala ${escapeHTML(state.roomCode)}...</h3>
+            <p class="muted">Conectando con la base de datos</p>
+          </div>
+        `;
       }
 
-      const invToken = encodeToken({
-        t: 'inv',
-        id: ev.id,
-        n: ev.name,
-        r: ev.rules,
-        b: ev.budget,
-        c: ev.currency,
-        d: ev.date,
-        cr: ev.createdAt
-      });
-      const invCode = 'INV:' + invToken;
-      const invUrl = getBaseUrl() + '?invite=' + invToken;
-      const waInviteMsg = `🎁 ¡Te invito al Amigo Secreto "${ev.name}"!\n\n💰 Valor del regalo: ${formatMoney(ev.budget, ev.currency)}\n📅 Fecha: ${formatDate(ev.date)}\n\n👉 Abre este enlace en tu teléfono para anotar tu nombre y lo que quieres de regalo:\n${invUrl}\n\n(Si ya tienes la app instalada, también puedes pegar este código: ${invCode})`;
+      const r = state.roomData;
+      if (!r) {
+        return `
+          <div class="card">
+            <h3>😕 Sala no encontrada</h3>
+            <p class="muted">Verifica que el código <strong>${escapeHTML(state.roomCode)}</strong> sea correcto y que tengas conexión a internet.</p>
+            <button class="btn btn-primary" onclick="navigate('home')">Volver al Inicio</button>
+          </div>
+        `;
+      }
+
+      const sess = getSession(r.code);
+      const isAdmin = !!sess.isAdmin;
+      const isDrawn = r.draw && r.draw.drawn;
+      const myPart = sess.myPid ? r.participantsMap[sess.myPid] : null;
+      const shareUrl = getRoomShareUrl(r.code);
 
       let html = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <button class="btn btn-outline btn-sm" onclick="navigate('home')">← Volver</button>
-          <button class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="deleteEvent('${ev.id}')">🗑️ Eliminar</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-outline btn-sm" onclick="navigate('home')">← Inicio</button>
+          <div style="display:flex; gap:6px;">
+            ${getDbUrl() ? `<button class="btn btn-outline btn-sm" onclick="syncRoom('${r.code}', false)">🔄 Actualizar</button>` : ''}
+            <button class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="leaveRoomLocal('${r.code}')">🗑️ Quitar</button>
+          </div>
         </div>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <h2>${escapeHTML(ev.name)}</h2>
-            <span class="badge ${ev.drawn ? 'badge-green' : 'badge-rose'}">${ev.drawn ? '✅ Sorteado' : '📝 Abierto'}</span>
+            <h2>${escapeHTML(r.name)}</h2>
+            <span class="badge ${isDrawn ? 'badge-green' : 'badge-rose'}">
+              ${isDrawn ? '🎁 Sorteado' : '📝 Abierto'}
+            </span>
           </div>
 
-          ${renderCountdownHTML(ev.createdAt, ev.date)}
+          ${renderCountdownHTML(r.createdAt, r.date)}
 
           <div class="info-pills">
             <div class="info-pill">
               <div class="info-pill-label">Valor del regalo</div>
-              <div class="info-pill-val">${formatMoney(ev.budget, ev.currency)}</div>
+              <div class="info-pill-val">${formatMoney(r.budget, r.currency)}</div>
             </div>
             <div class="info-pill">
               <div class="info-pill-label">Participantes</div>
-              <div class="info-pill-val">${ev.participants.length} persona(s)</div>
+              <div class="info-pill-val">${r.participants.length} persona(s)</div>
             </div>
           </div>
 
-          <div class="rules-box"><strong>Reglas:</strong>\n${escapeHTML(ev.rules)}</div>
+          <div class="rules-box"><strong>Reglas:</strong>\n${escapeHTML(r.rules)}</div>
         </div>
       `;
 
-      // Invite card (when not drawn yet, or collapsible)
-      if (!ev.drawn) {
-        html += `
-          <div class="card card-highlight">
-            <h3>📤 1. Invitar Participantes</h3>
-            <p class="small muted">Envía este enlace para que cada persona ingrese su nombre y su lista de deseos desde su propio teléfono.</p>
-            <div class="code-preview">${escapeHTML(invCode)}</div>
-            <div class="btn-grid">
-              <button class="btn btn-whatsapp" onclick='shareWhatsApp(${JSON.stringify(waInviteMsg)})'>📲 WhatsApp</button>
-              <button class="btn btn-secondary" onclick='copyText(${JSON.stringify(invUrl)}, "Enlace de invitación copiado")'>🔗 Copiar Enlace</button>
-            </div>
-            <button class="btn btn-outline" style="margin-top:8px;" onclick='copyText(${JSON.stringify(invCode)}, "Código INV copiado")'>📋 Copiar Solo Código (INV)</button>
-          </div>
-        `;
-      }
-
-      // Participants management
-      html += `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0;">👥 2. Participantes (${ev.participants.length})</h3>
-            ${!ev.drawn ? `<button class="btn btn-secondary btn-sm" onclick="openAddManualModal('${ev.id}')">+ Agregar</button>` : ''}
-          </div>
-          ${!ev.drawn ? `<p class="small muted">Cuando tus amigos te reenvíen su enlace <code>REG:...</code>, solo tócalo o pégalo en <strong>"Tengo Código"</strong> para agregarlos automáticamente.</p>` : ''}
-      `;
-
-      if (ev.participants.length === 0) {
-        html += `<p class="muted" style="text-align:center; padding:12px 0;">Aún no hay participantes. Invítalos arriba o agrégate tú primero.</p>`;
-      } else {
-        ev.participants.forEach(p => {
+      // --- PARTICIPANT SECTION (Everyone can see their own Secret Friend or Join) ---
+      if (!myPart) {
+        if (!isDrawn) {
           html += `
-            <div class="list-item">
-              <div class="list-item-header">
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <div class="avatar">${escapeHTML(p.name.charAt(0).toUpperCase())}</div>
-                  <div>
-                    <strong>${escapeHTML(p.name)}</strong>
-                    <div class="small muted">Lista de deseos registrada</div>
-                  </div>
+            <div class="card card-highlight">
+              <h3>🙋 Unirme al Amigo Secreto</h3>
+              <p class="small muted">Anota tu nombre y qué deseas recibir. Se guardará directo en la lista del grupo.</p>
+              <form onsubmit="handleParticipantJoin(event, '${r.code}')">
+                <div class="form-group">
+                  <label for="p-name">Tu Nombre</label>
+                  <input id="p-name" type="text" required placeholder="Ej. Sofía Vargas">
                 </div>
-                ${!ev.drawn ? `<button class="btn btn-outline btn-sm" onclick="removeParticipant('${ev.id}', '${p.id}')" aria-label="Quitar">✕</button>` : ''}
-              </div>
-              <div class="small" style="background:#ffffff; padding:8px 10px; border-radius:10px; border:1px solid #eeeeee; white-space:pre-wrap;">🎁 ${escapeHTML(p.wishes)}</div>
+                <div class="form-group">
+                  <label for="p-wishes">¿Qué te gustaría recibir? (Lista de deseos)</label>
+                  <textarea id="p-wishes" required placeholder="Ej. Velas aromáticas, chocolate amargo, tarjeta de regalo..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="p-pin">PIN Secreto (4 números para proteger tu resultado)</label>
+                  <input id="p-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required placeholder="Ej. 1234">
+                </div>
+                <button type="submit" id="btn-join-submit" class="btn btn-primary">✅ Unirme a la Actividad</button>
+              </form>
             </div>
           `;
-        });
-      }
+        } else {
+          // Draw already happened, show "Recover / Select my name with PIN"
+          html += renderSelectExistingParticipantCard(r);
+        }
+      } else {
+        // User is already registered on this device!
+        if (!isDrawn) {
+          html += `
+            <div class="card card-highlight">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="margin:0;">✅ Estás dentro, ${escapeHTML(myPart.name)}</h3>
+                <button class="btn btn-outline btn-sm" onclick="openEditMyWishesModal('${r.code}', '${myPart.id}')">✏️ Editar deseos</button>
+              </div>
+              <p class="small muted" style="margin-top:6px;">Cuando el organizador realice el sorteo, aquí mismo aparecerá tu Amigo Secreto.</p>
+              <div style="background:#ffffff; padding:10px 12px; border-radius:12px; border:1px solid #fecdd3; font-size:0.9rem; white-space:pre-wrap;">🎁 <strong>Tu lista:</strong> ${escapeHTML(myPart.wishes)}</div>
+            </div>
+          `;
+        } else {
+          html += renderMySecretFriendCard(r, myPart);
+        }
 
-      if (!ev.drawn) {
         html += `
-          <button class="btn btn-primary" style="margin-top:8px;" ${ev.participants.length < 2 ? 'disabled' : ''} onclick="runSecretDraw('${ev.id}')">
-            🎲 3. Realizar Sorteo (${ev.participants.length} participantes)
-          </button>
-          ${ev.participants.length < 2 ? `<p class="small muted" style="text-align:center; margin-top:6px;">Necesitas al menos 2 participantes para sortear.</p>` : ''}
+          <div style="text-align:center; margin-bottom:16px;">
+            <button class="btn btn-outline btn-sm" onclick="switchParticipantOnDevice('${r.code}')">
+              👥 ¿Eres otra persona? Cambiar usuario
+            </button>
+          </div>
         `;
       }
-      html += `</div>`;
 
-      // Assignments section (after draw)
-      if (ev.drawn) {
+      // --- ORGANIZER PANEL ---
+      if (isAdmin) {
+        const waInvite = `🎁 ¡Te invito al Amigo Secreto "${r.name}"!\n\n💰 Valor del regalo: ${formatMoney(r.budget, r.currency)}\n📅 Fecha: ${formatDate(r.date)}\n\n👉 Abre este único enlace para anotar tu nombre y lo que quieres de regalo (no tienes que devolver ningún código):\n${shareUrl}\n\n🔑 Código de sala: ${r.code}`;
+        const waDrawReady = `🎲 ¡Ya se realizó el sorteo de "${r.name}"!\n\n👉 Entra al mismo enlace para descubrir a quién te tocó regalar y ver su lista de deseos:\n${shareUrl}`;
+
         html += `
-          <div class="card card-highlight">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-              <h3 style="margin:0;">✉️ 3. Enviar Amigo Secreto</h3>
-              <button class="btn btn-outline btn-sm" onclick="state.showAdminPairs = !state.showAdminPairs; render();">
-                ${state.showAdminPairs ? '🙈 Ocultar nombres' : '👁️ Modo Admin'}
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="margin:0;">👑 Panel del Organizador</h3>
+              <span class="small muted">PIN Admin: <strong>${escapeHTML(r.adminPin)}</strong></span>
+            </div>
+
+            <div class="room-code-banner">
+              <div>
+                <div class="small" style="color:#d1d5db;">Código de sala</div>
+                <div class="room-code-big">${escapeHTML(r.code)}</div>
+              </div>
+              <button class="btn btn-amber btn-sm" onclick='copyText(${JSON.stringify(shareUrl)}, "Enlace de sala copiado")'>🔗 Copiar Link</button>
+            </div>
+
+            <div class="btn-grid" style="margin-bottom:14px;">
+              <button class="btn btn-whatsapp" onclick='shareWhatsApp(${JSON.stringify(isDrawn ? waDrawReady : waInvite)})'>
+                ${isDrawn ? '📢 Avisar Sorteo' : '📲 Invitar por WhatsApp'}
+              </button>
+              <button class="btn btn-secondary" onclick="openAddManualModal('${r.code}')" ${isDrawn ? 'disabled' : ''}>
+                + Agregar Manual
               </button>
             </div>
-            <p class="small muted">Envía a cada participante su enlace privado. Incluye las reglas, el valor del regalo, la barra de progreso y la lista de deseos de su Amigo Secreto.</p>
+
+            <h3 style="margin-top:8px;">👥 Participantes Unidos (${r.participants.length})</h3>
         `;
 
-        ev.assignments.forEach((asg, idx) => {
-          const secToken = encodeToken({
-            t: 'sec',
-            eid: ev.id,
-            en: ev.name,
-            r: ev.rules,
-            b: ev.budget,
-            c: ev.currency,
-            d: ev.date,
-            cr: ev.createdAt,
-            rn: asg.giverName,
-            sn: asg.receiverName,
-            sw: asg.receiverWishes
-          });
-          const secUrl = getBaseUrl() + '?sec=' + secToken;
-          const secCode = 'SEC:' + secToken;
-          const waSecretMsg = `🎁 ¡Hola ${asg.giverName}! Ya se realizó el sorteo de "${ev.name}".\n\n💰 Regalo: ${formatMoney(ev.budget, ev.currency)}\n📅 Fecha: ${formatDate(ev.date)}\n\n🔐 Abre tu enlace privado para descubrir a tu Amigo Secreto, ver su lista de deseos y cuánto falta para el día del evento:\n${secUrl}\n\n(Código alternativo: ${secCode})`;
-
-          html += `
-            <div class="list-item" style="background:#ffffff;">
-              <div class="list-item-header">
-                <div>
-                  <strong>Para: ${escapeHTML(asg.giverName)}</strong>
-                  ${state.showAdminPairs ? `<div class="small" style="color:var(--primary-dark);">→ Le tocó: <strong>${escapeHTML(asg.receiverName)}</strong></div>` : `<div class="small muted">Asignación secreta lista</div>`}
+        if (r.participants.length === 0) {
+          html += `<p class="muted" style="text-align:center; padding:10px 0;">Esperando que tus amigos abran el enlace y se anoten...</p>`;
+        } else {
+          r.participants.forEach(p => {
+            const asgEnc = r.draw && r.draw.assignments ? r.draw.assignments[p.id] : null;
+            let decodedPair = null;
+            if (isDrawn && state.showAdminPairs && asgEnc) {
+              try { decodedPair = JSON.parse(decodeText(asgEnc, r.code + '_' + p.id)); } catch {}
+            }
+            html += `
+              <div class="list-item">
+                <div class="list-item-header">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <div class="avatar">${escapeHTML(p.name.charAt(0).toUpperCase())}</div>
+                    <div>
+                      <strong>${escapeHTML(p.name)}</strong>
+                      ${decodedPair ? `<div class="small" style="color:var(--primary-dark);">→ Le tocó: <strong>${escapeHTML(decodedPair.sn)}</strong></div>` : `<div class="small muted">PIN: ${escapeHTML(p.pin || '----')}</div>`}
+                    </div>
+                  </div>
+                  ${!isDrawn ? `<button class="btn btn-outline btn-sm" onclick="removeParticipant('${r.code}', '${p.id}')">✕</button>` : ''}
                 </div>
-                <span class="badge ${asg.sent ? 'badge-green' : 'badge-amber'}">
-                  ${asg.sent ? '✓ Enviado' : 'Pendiente'}
-                </span>
+                <div class="small" style="background:#ffffff; padding:8px 10px; border-radius:10px; border:1px solid #eeeeee; white-space:pre-wrap;">🎁 ${escapeHTML(p.wishes)}</div>
               </div>
-              <div class="btn-grid">
-                <button class="btn btn-whatsapp btn-sm" style="width:100%;" onclick='markSent("${ev.id}", ${idx}); shareWhatsApp(${JSON.stringify(waSecretMsg)})'>
-                  📲 Enviar WhatsApp
-                </button>
-                <button class="btn btn-secondary btn-sm" style="width:100%;" onclick='markSent("${ev.id}", ${idx}); copyText(${JSON.stringify(secUrl)}, "Enlace de ${escapeHTML(asg.giverName)} copiado")'>
-                  🔗 Copiar Enlace
-                </button>
-              </div>
+            `;
+          });
+        }
+
+        if (!isDrawn) {
+          html += `
+            <button class="btn btn-primary" style="margin-top:8px;" ${r.participants.length < 2 ? 'disabled' : ''} onclick="runCloudDraw('${r.code}')">
+              🎲 Realizar Sorteo (${r.participants.length} personas)
+            </button>
+            ${r.participants.length < 2 ? `<p class="small muted" style="text-align:center; margin-top:6px;">Se necesitan al menos 2 participantes para sortear.</p>` : ''}
+          `;
+        } else {
+          html += `
+            <div class="btn-grid" style="margin-top:8px;">
+              <button class="btn btn-outline" onclick="state.showAdminPairs = !state.showAdminPairs; render();">
+                ${state.showAdminPairs ? '🙈 Ocultar parejas' : '👁️ Ver parejas'}
+              </button>
+              <button class="btn btn-outline" style="color:#b91c1c;" onclick="resetCloudDraw('${r.code}')">
+                🔄 Reiniciar Sorteo
+              </button>
             </div>
           `;
-        });
+        }
 
+        html += `</div>`;
+      } else {
+        // Non-admin participant list preview (names only, no spoilers)
         html += `
-            <button class="btn btn-outline" style="margin-top:8px;" onclick="resetDraw('${ev.id}')">
-              🔄 Reiniciar Sorteo
-            </button>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="margin:0;">👥 En esta sala (${r.participants.length})</h3>
+              <button class="btn btn-outline btn-sm" onclick="promptAdminUnlock('${r.code}')">👑 Soy Organizador</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${r.participants.length === 0
+                ? `<span class="small muted">Sé el primero en unirte.</span>`
+                : r.participants.map(p => `<span class="badge badge-rose">${escapeHTML(p.name)}</span>`).join('')}
+            </div>
           </div>
         `;
       }
@@ -1459,19 +1527,157 @@
       return html;
     }
 
-    function openAddManualModal(eventId) {
+    function renderSelectExistingParticipantCard(r) {
+      return `
+        <div class="card card-highlight">
+          <h3>🔐 Ya se realizó el sorteo</h3>
+          <p class="small muted">Selecciona tu nombre e ingresa tu PIN de 4 números para ver tu Amigo Secreto en este teléfono:</p>
+          ${r.participants.length === 0
+            ? `<p class="muted">No hay participantes registrados.</p>`
+            : `
+              <form onsubmit="handleUnlockParticipant(event, '${r.code}')">
+                <div class="form-group">
+                  <label for="unlock-pid">¿Quién eres?</label>
+                  <select id="unlock-pid" required>
+                    <option value="">-- Selecciona tu nombre --</option>
+                    ${r.participants.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="unlock-pin">Tu PIN de 4 números</label>
+                  <input id="unlock-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required placeholder="Ej. 1234">
+                </div>
+                <button type="submit" class="btn btn-primary">🔓 Ver mi Amigo Secreto</button>
+              </form>
+            `
+          }
+        </div>
+      `;
+    }
+
+    function renderMySecretFriendCard(r, myPart) {
+      const enc = r.draw && r.draw.assignments ? r.draw.assignments[myPart.id] : null;
+      if (!enc) {
+        return `<div class="card"><p class="muted">No se encontró tu asignación en este sorteo.</p></div>`;
+      }
+
+      let secret = null;
+      try {
+        secret = JSON.parse(decodeText(enc, r.code + '_' + myPart.id));
+      } catch {
+        return `<div class="card"><p class="muted">Error leyendo tu asignación.</p></div>`;
+      }
+
+      if (!state.revealed) {
+        return `
+          <div class="gift-card" style="margin-bottom:16px;" onclick="state.revealed = true; render();">
+            <span class="gift-emoji">🎁</span>
+            <h2 style="color:#ffffff; margin-bottom:6px;">¡Hola ${escapeHTML(myPart.name)}!</h2>
+            <p style="color:#ffe4e6; margin:0;">Toca el regalo para descubrir a tu Amigo Secreto y ver lo que quiere</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="revealed-box" style="margin-bottom:16px;">
+          <span class="badge badge-amber">🤫 ¡Shhh! Es un secreto</span>
+          <p class="muted" style="margin-top:10px; margin-bottom:2px;">${escapeHTML(myPart.name)}, tu Amigo Secreto es:</p>
+          <div class="secret-name">${escapeHTML(secret.sn)}</div>
+          <div style="text-align:left; font-size:0.86rem; font-weight:700; margin-bottom:6px; color:#92400e;">📝 Su lista de deseos:</div>
+          <div class="wishes-paper">${escapeHTML(secret.sw)}</div>
+          <button class="btn btn-outline" style="margin-top:14px;" onclick="state.revealed = false; render();">
+            🙈 Ocultar tarjeta
+          </button>
+        </div>
+      `;
+    }
+
+    // --- 9. Room Actions ---
+    async function handleParticipantJoin(e, code) {
+      e.preventDefault();
+      const name = document.getElementById('p-name').value.trim();
+      const wishes = document.getElementById('p-wishes').value.trim();
+      const pin = document.getElementById('p-pin').value.trim();
+      const btn = document.getElementById('btn-join-submit');
+
+      const r = state.roomData;
+      if (!r) return;
+
+      if (r.participants.some(p => p.name.trim().toLowerCase() === name.toLowerCase())) {
+        showToast('⚠️ Ya existe alguien con ese nombre en la sala');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Guardando...';
+
+      const pid = uid();
+      const partObj = {
+        id: pid,
+        name,
+        wishes,
+        pin,
+        joinedAt: new Date().toISOString()
+      };
+
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}/participants/${pid}`, 'PUT', partObj);
+        }
+        const cached = loadCachedRooms()[code] || {};
+        cached.participants = cached.participants || {};
+        cached.participants[pid] = partObj;
+        saveCachedRoom(cached);
+
+        saveSession(code, { myPid: pid, myPin: pin });
+        state.roomData = normalizeRoomData(cached);
+        showToast(`🎉 ¡Bienvenido/a ${name}! Ya estás en la lista.`);
+        render();
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false;
+        btn.textContent = '✅ Unirme a la Actividad';
+        showToast('❌ Error guardando en la nube. Intenta de nuevo.');
+      }
+    }
+
+    function handleUnlockParticipant(e, code) {
+      e.preventDefault();
+      const pid = document.getElementById('unlock-pid').value;
+      const pin = document.getElementById('unlock-pin').value.trim();
+      const r = state.roomData;
+      if (!r || !pid) return;
+
+      const p = r.participantsMap[pid];
+      if (!p) return;
+
+      if (p.pin && p.pin !== pin) {
+        showToast('❌ PIN incorrecto. Pregúntale al organizador si lo olvidaste.');
+        return;
+      }
+
+      saveSession(code, { myPid: pid, myPin: pin });
+      state.revealed = false;
+      showToast(`✅ Sesión iniciada como ${p.name}`);
+      render();
+    }
+
+    function switchParticipantOnDevice(code) {
+      saveSession(code, { myPid: null, myPin: null });
+      state.revealed = false;
+      render();
+    }
+
+    function openEditMyWishesModal(code, pid) {
+      const p = state.roomData && state.roomData.participantsMap[pid];
+      if (!p) return;
       const modal = document.getElementById('modal-content');
       modal.innerHTML = `
-        <h3>➕ Agregar Participante</h3>
-        <p class="small muted">Útil para agregarte a ti mismo (si organizas y participas) o a alguien que no tenga el enlace a mano.</p>
-        <form onsubmit="handleAddManual(event, '${eventId}')">
+        <h3>✏️ Editar mi Lista de Deseos</h3>
+        <form onsubmit="handleUpdateWishes(event, '${code}', '${pid}')">
           <div class="form-group">
-            <label for="m-name">Nombre de la persona</label>
-            <input id="m-name" type="text" required placeholder="Ej. Carlos Mora">
-          </div>
-          <div class="form-group">
-            <label for="m-wishes">¿Qué quiere de regalo? (Lista de deseos)</label>
-            <textarea id="m-wishes" required placeholder="Ej. Camisa talla L, café molido, audífonos..."></textarea>
+            <label for="edit-wishes">¿Qué te gustaría recibir?</label>
+            <textarea id="edit-wishes" required>${escapeHTML(p.wishes)}</textarea>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
@@ -1482,296 +1688,242 @@
       document.getElementById('modal-backdrop').classList.add('open');
     }
 
-    function handleAddManual(e, eventId) {
+    async function handleUpdateWishes(e, code, pid) {
+      e.preventDefault();
+      const wishes = document.getElementById('edit-wishes').value.trim();
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}/participants/${pid}/wishes`, 'PUT', wishes);
+        }
+        const cached = loadCachedRooms()[code];
+        if (cached && cached.participants && cached.participants[pid]) {
+          cached.participants[pid].wishes = wishes;
+          saveCachedRoom(cached);
+          state.roomData = normalizeRoomData(cached);
+        }
+        closeModal();
+        showToast('✅ Lista de deseos actualizada');
+        render();
+      } catch {
+        showToast('❌ Error actualizando');
+      }
+    }
+
+    function openAddManualModal(code) {
+      const modal = document.getElementById('modal-content');
+      modal.innerHTML = `
+        <h3>➕ Agregar Participante Manualmente</h3>
+        <form onsubmit="handleAddManual(event, '${code}')">
+          <div class="form-group">
+            <label for="m-name">Nombre</label>
+            <input id="m-name" type="text" required placeholder="Ej. Carlos Mora">
+          </div>
+          <div class="form-group">
+            <label for="m-wishes">Lista de deseos</label>
+            <textarea id="m-wishes" required placeholder="Ej. Café gourmet, camisa talla M..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="m-pin">PIN de 4 dígitos (para que esa persona vea su resultado)</label>
+            <input id="m-pin" type="tel" maxlength="4" pattern="[0-9]{4}" required value="${Math.floor(1000 + Math.random()*9000)}">
+          </div>
+          <div class="btn-grid">
+            <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Agregar</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    async function handleAddManual(e, code) {
       e.preventDefault();
       const name = document.getElementById('m-name').value.trim();
       const wishes = document.getElementById('m-wishes').value.trim();
-      const events = loadEvents();
-      const ev = events.find(x => x.id === eventId);
-      if (!ev) return;
+      const pin = document.getElementById('m-pin').value.trim();
+      const r = state.roomData;
+      if (!r) return;
 
-      if (ev.participants.some(p => p.name.trim().toLowerCase() === name.toLowerCase())) {
+      if (r.participants.some(p => p.name.trim().toLowerCase() === name.toLowerCase())) {
         showToast('Ya existe un participante con ese nombre');
         return;
       }
 
-      ev.participants.push({
-        id: uid(),
-        name,
-        wishes,
-        addedAt: new Date().toISOString()
-      });
-      saveEvents(events);
-      closeModal();
-      showToast(`✅ ${name} agregado`);
-      render();
+      const pid = uid();
+      const partObj = { id: pid, name, wishes, pin, joinedAt: new Date().toISOString() };
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}/participants/${pid}`, 'PUT', partObj);
+        }
+        const cached = loadCachedRooms()[code];
+        cached.participants = cached.participants || {};
+        cached.participants[pid] = partObj;
+        saveCachedRoom(cached);
+        state.roomData = normalizeRoomData(cached);
+        closeModal();
+        showToast(`✅ ${name} agregado`);
+        render();
+      } catch {
+        showToast('❌ Error guardando participante');
+      }
     }
 
-    function removeParticipant(eventId, partId) {
-      const events = loadEvents();
-      const ev = events.find(x => x.id === eventId);
-      if (!ev || ev.drawn) return;
-      ev.participants = ev.participants.filter(p => p.id !== partId);
-      saveEvents(events);
-      render();
+    async function removeParticipant(code, pid) {
+      if (!confirm('¿Quitar a este participante?')) return;
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}/participants/${pid}`, 'DELETE');
+        }
+        const cached = loadCachedRooms()[code];
+        if (cached && cached.participants) {
+          delete cached.participants[pid];
+          saveCachedRoom(cached);
+          state.roomData = normalizeRoomData(cached);
+        }
+        render();
+      } catch {
+        showToast('❌ Error eliminando');
+      }
     }
 
-    function runSecretDraw(eventId) {
-      const events = loadEvents();
-      const ev = events.find(x => x.id === eventId);
-      if (!ev || ev.participants.length < 2) return;
+    async function runCloudDraw(code) {
+      const r = state.roomData;
+      if (!r || r.participants.length < 2) return;
 
-      const givers = [...ev.participants];
-      let receivers = [...ev.participants];
-
+      const givers = [...r.participants];
+      let receivers = [...r.participants];
       if (givers.length === 2) {
         receivers = [givers[1], givers[0]];
       } else {
-        let valid = false;
-        while (!valid) {
+        let ok = false;
+        while (!ok) {
           for (let i = receivers.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
           }
-          valid = givers.every((g, idx) => g.id !== receivers[idx].id);
+          ok = givers.every((g, i) => g.id !== receivers[i].id);
         }
       }
 
-      ev.assignments = givers.map((g, idx) => ({
-        giverId: g.id,
-        giverName: g.name,
-        receiverId: receivers[idx].id,
-        receiverName: receivers[idx].name,
-        receiverWishes: receivers[idx].wishes,
-        sent: false
-      }));
-      ev.drawn = true;
-      saveEvents(events);
-      showToast('🎲 ¡Sorteo realizado con éxito! Ya puedes enviar los enlaces.');
-      render();
-    }
-
-    function markSent(eventId, idx) {
-      const events = loadEvents();
-      const ev = events.find(x => x.id === eventId);
-      if (!ev || !ev.assignments[idx]) return;
-      ev.assignments[idx].sent = true;
-      saveEvents(events);
-      render();
-    }
-
-    function resetDraw(eventId) {
-      if (!confirm('¿Reiniciar el sorteo? Los enlaces enviados anteriormente dejarán de corresponder al nuevo sorteo.')) return;
-      const events = loadEvents();
-      const ev = events.find(x => x.id === eventId);
-      if (!ev) return;
-      ev.drawn = false;
-      ev.assignments = [];
-      saveEvents(events);
-      state.showAdminPairs = false;
-      showToast('Sorteo reiniciado');
-      render();
-    }
-
-    function deleteEvent(eventId) {
-      if (!confirm('¿Seguro que deseas eliminar esta actividad?')) return;
-      const events = loadEvents().filter(e => e.id !== eventId);
-      saveEvents(events);
-      showToast('Actividad eliminada');
-      navigate('home');
-    }
-
-    // --- Participant Registration View (opened from ?invite=...) ---
-    function renderRegisterView() {
-      const inv = state.activeInvite;
-      if (!inv) {
-        return `<div class="card"><p>No hay invitación activa.</p><button class="btn btn-primary" onclick="navigate('home')">Ir al Inicio</button></div>`;
-      }
-
-      return `
-        <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="navigate('home')">← Inicio</button>
-
-        <div class="card card-highlight">
-          <span class="badge badge-rose">🎉 Te invitaron a un Amigo Secreto</span>
-          <h2 style="margin-top:8px;">${escapeHTML(inv.name)}</h2>
-          ${renderCountdownHTML(inv.createdAt, inv.date)}
-
-          <div class="info-pills">
-            <div class="info-pill">
-              <div class="info-pill-label">Valor del regalo</div>
-              <div class="info-pill-val">${formatMoney(inv.budget, inv.currency)}</div>
-            </div>
-            <div class="info-pill">
-              <div class="info-pill-label">Fecha</div>
-              <div class="info-pill-val">${escapeHTML(formatDate(inv.date))}</div>
-            </div>
-          </div>
-
-          <div class="rules-box"><strong>Reglas de la actividad:</strong>\n${escapeHTML(inv.rules)}</div>
-        </div>
-
-        <div class="card">
-          <h3>📝 Anota tus datos y qué quieres</h3>
-          <p class="small muted">Al guardar, se generará tu código de respuesta para enviárselo al organizador.</p>
-          <form onsubmit="handleParticipantRegister(event)">
-            <div class="form-group">
-              <label for="reg-name">Tu Nombre Completo</label>
-              <input id="reg-name" type="text" required placeholder="Ej. Laura Jiménez">
-            </div>
-            <div class="form-group">
-              <label for="reg-wishes">¿Qué te gustaría recibir? (Lista de deseos)</label>
-              <textarea id="reg-wishes" required placeholder="Ej. Chocolate oscuro, velas aromáticas, libro de cocina o tarjeta de regalo..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">✅ Guardar y Generar Respuesta</button>
-          </form>
-        </div>
-      `;
-    }
-
-    function handleParticipantRegister(e) {
-      e.preventDefault();
-      const inv = state.activeInvite;
-      if (!inv) return;
-
-      const name = document.getElementById('reg-name').value.trim();
-      const wishes = document.getElementById('reg-wishes').value.trim();
-      const pid = uid();
-
-      const regToken = encodeToken({
-        t: 'reg',
-        eid: inv.id,
-        pid,
-        n: name,
-        w: wishes
+      const assignments = {};
+      givers.forEach((g, i) => {
+        const rec = receivers[i];
+        assignments[g.id] = encodeText(JSON.stringify({ sn: rec.name, sw: rec.wishes }), code + '_' + g.id);
       });
-      const regCode = 'REG:' + regToken;
-      const regUrl = getBaseUrl() + '?reg=' + regToken;
 
-      const parts = loadParticipations();
-      const existing = parts.find(p => p.eventId === inv.id && p.receiverName.toLowerCase() === name.toLowerCase());
-      const record = {
-        id: existing ? existing.id : pid,
-        eventId: inv.id,
-        eventName: inv.name,
-        rules: inv.rules,
-        budget: inv.budget,
-        currency: inv.currency,
-        date: inv.date,
-        createdAt: inv.createdAt,
-        receiverName: name,
-        myWishes: wishes,
-        regUrl,
-        regCode,
-        status: existing && existing.status === 'drawn' ? 'drawn' : 'waiting',
-        secretName: existing ? existing.secretName : null,
-        secretWishes: existing ? existing.secretWishes : null
-      };
+      const drawObj = { drawn: true, drawnAt: new Date().toISOString(), assignments };
 
-      if (existing) Object.assign(existing, record);
-      else parts.unshift(record);
-      saveParticipations(parts);
-
-      showToast('✅ ¡Registro guardado! Envíalo ahora al organizador.');
-      navigate('reveal', { selectedPartId: record.id });
-    }
-
-    // --- Reveal / Participation Status View ---
-    function renderRevealView() {
-      const parts = loadParticipations();
-      const p = parts.find(x => x.id === state.selectedPartId);
-      if (!p) {
-        return `<div class="card"><p>Participación no encontrada.</p><button class="btn btn-primary" onclick="navigate('home')">Volver</button></div>`;
-      }
-
-      const isRevealed = !!state.revealedIds[p.id];
-      const isDrawn = p.status === 'drawn';
-
-      let html = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <button class="btn btn-outline btn-sm" onclick="navigate('home')">← Inicio</button>
-          <button class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="deleteParticipation('${p.id}')">🗑️ Quitar</button>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <h2>${escapeHTML(p.eventName)}</h2>
-              <span class="small muted">Tu nombre: <strong>${escapeHTML(p.receiverName)}</strong></span>
-            </div>
-            <span class="badge ${isDrawn ? 'badge-green' : 'badge-amber'}">
-              ${isDrawn ? '🎁 Sorteado' : '⏳ Esperando'}
-            </span>
-          </div>
-
-          ${renderCountdownHTML(p.createdAt, p.date)}
-
-          <div class="info-pills">
-            <div class="info-pill">
-              <div class="info-pill-label">Valor del regalo</div>
-              <div class="info-pill-val">${formatMoney(p.budget, p.currency)}</div>
-            </div>
-            <div class="info-pill">
-              <div class="info-pill-label">Fecha</div>
-              <div class="info-pill-val">${escapeHTML(formatDate(p.date))}</div>
-            </div>
-          </div>
-
-          <div class="rules-box"><strong>Reglas:</strong>\n${escapeHTML(p.rules)}</div>
-        </div>
-      `;
-
-      if (!isDrawn) {
-        const waRegMsg = `🙋‍♂️ ¡Hola! Ya me anoté al Amigo Secreto "${p.eventName}" como *${p.receiverName}*.\n\n👉 Toca este enlace para agregarme con mi lista de deseos:\n${p.regUrl}\n\n(Código alternativo: ${p.regCode})`;
-
-        html += `
-          <div class="card card-highlight">
-            <h3>📤 Envía tu lista al Organizador</h3>
-            <p class="small muted">Para que el organizador te incluya en el sorteo, envíale tu enlace de registro por WhatsApp:</p>
-            <div class="code-preview">${escapeHTML(p.regCode)}</div>
-            <div class="btn-grid">
-              <button class="btn btn-whatsapp" onclick='shareWhatsApp(${JSON.stringify(waRegMsg)})'>📲 Enviar WhatsApp</button>
-              <button class="btn btn-secondary" onclick='copyText(${JSON.stringify(p.regUrl)}, "Enlace de registro copiado")'>🔗 Copiar Enlace</button>
-            </div>
-            <button class="btn btn-outline" style="margin-top:8px;" onclick='copyText(${JSON.stringify(p.regCode)}, "Código REG copiado")'>📋 Copiar Solo Código (REG)</button>
-            ${p.myWishes ? `<div style="margin-top:12px;" class="small muted"><strong>Tu lista enviada:</strong><br>${escapeHTML(p.myWishes)}</div>` : ''}
-          </div>
-        `;
-      } else {
-        if (!isRevealed) {
-          html += `
-            <div class="gift-card" onclick="state.revealedIds['${p.id}'] = true; render();">
-              <span class="gift-emoji">🎁</span>
-              <h2 style="color:#ffffff; margin-bottom:6px;">¡Tu Amigo Secreto está listo!</h2>
-              <p style="color:#ffe4e6; margin:0;">Toca aquí para descubrir a quién le regalas y ver su lista de deseos</p>
-            </div>
-          `;
-        } else {
-          html += `
-            <div class="revealed-box">
-              <span class="badge badge-amber">🤫 ¡Shhh! Es un secreto</span>
-              <p class="muted" style="margin-top:10px; margin-bottom:2px;">Tu Amigo Secreto es:</p>
-              <div class="secret-name">${escapeHTML(p.secretName)}</div>
-              <div style="text-align:left; font-size:0.86rem; font-weight:700; margin-bottom:6px; color:#92400e;">📝 Su lista de deseos:</div>
-              <div class="wishes-paper">${escapeHTML(p.secretWishes)}</div>
-              <button class="btn btn-outline" style="margin-top:14px;" onclick="state.revealedIds['${p.id}'] = false; render();">
-                🙈 Ocultar tarjeta
-              </button>
-            </div>
-          `;
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}/draw`, 'PUT', drawObj);
         }
+        const cached = loadCachedRooms()[code];
+        cached.draw = drawObj;
+        saveCachedRoom(cached);
+        state.roomData = normalizeRoomData(cached);
+        showToast('🎲 ¡Sorteo realizado! Todos pueden ver su resultado en el mismo enlace.');
+        render();
+      } catch {
+        showToast('❌ Error guardando el sorteo');
       }
-
-      return html;
     }
 
-    function deleteParticipation(id) {
-      if (!confirm('¿Quitar esta actividad de tu lista?')) return;
-      saveParticipations(loadParticipations().filter(p => p.id !== id));
-      showToast('Eliminado de tu lista');
+    async function resetCloudDraw(code) {
+      if (!confirm('¿Reiniciar el sorteo?')) return;
+      const drawObj = { drawn: false, assignments: {} };
+      try {
+        if (getDbUrl()) {
+          await fbRequest(`/rooms/${code}/draw`, 'PUT', drawObj);
+        }
+        const cached = loadCachedRooms()[code];
+        cached.draw = drawObj;
+        saveCachedRoom(cached);
+        state.roomData = normalizeRoomData(cached);
+        state.showAdminPairs = false;
+        state.revealed = false;
+        showToast('Sorteo reiniciado');
+        render();
+      } catch {
+        showToast('❌ Error reiniciando');
+      }
+    }
+
+    function promptAdminUnlock(code) {
+      const pin = prompt('Ingresa el PIN de Organizador de 4 dígitos:');
+      if (!pin) return;
+      if (state.roomData && pin.trim() === String(state.roomData.adminPin)) {
+        saveSession(code, { isAdmin: true, adminPin: pin.trim() });
+        showToast('👑 Modo Organizador activado');
+        render();
+      } else {
+        showToast('❌ PIN de organizador incorrecto');
+      }
+    }
+
+    function leaveRoomLocal(code) {
+      if (!confirm('¿Quitar esta sala de tu lista en este teléfono?')) return;
+      deleteCachedRoom(code);
       navigate('home');
     }
 
-    // --- 8. Settings / Backup / Restore Modal ---
+    // --- 10. Database Setup & Settings Modals ---
+    function openDatabaseModal() {
+      const current = getDbUrl();
+      const modal = document.getElementById('modal-content');
+      modal.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">☁️ Base de Datos (Firebase)</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">Cerrar</button>
+        </div>
+        <p class="small muted">Conecta una base de datos gratuita de Firebase Realtime Database para que tus participantes se anoten y descubran su amigo secreto sin enviarte nada de vuelta.</p>
+
+        <div class="card card-warn" style="padding:12px; margin-bottom:12px;">
+          <strong>¿Cómo obtener tu URL gratis en 2 minutos?</strong>
+          <ol class="step-list">
+            <li>Entra a <strong>console.firebase.google.com</strong> con tu cuenta de Google y crea un proyecto.</li>
+            <li>En el menú izquierdo ve a <strong>Compilación → Realtime Database</strong> y toca <strong>Crear base de datos</strong>.</li>
+            <li>Elige <strong>"Comenzar en modo de prueba"</strong>.</li>
+            <li>Copia la URL que aparece arriba (ej. <code>https://tu-app-default-rtdb.firebaseio.com</code>) y pégala abajo.</li>
+          </ol>
+        </div>
+
+        <form onsubmit="handleSaveDbUrl(event)">
+          <div class="form-group">
+            <label for="db-url-input">URL de Firebase Realtime Database</label>
+            <input id="db-url-input" type="url" value="${escapeHTML(current)}" placeholder="https://mi-proyecto-default-rtdb.firebaseio.com">
+          </div>
+          <div class="btn-grid">
+            <button type="button" class="btn btn-outline" onclick="testDbConnection()">🧪 Probar</button>
+            <button type="submit" class="btn btn-primary">💾 Guardar URL</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    async function testDbConnection() {
+      const val = normalizeDbUrl(document.getElementById('db-url-input').value);
+      if (!val) {
+        showToast('Escribe una URL primero');
+        return;
+      }
+      try {
+        const res = await fetch(`${val}/healthcheck.json`);
+        if (res.ok) showToast('✅ ¡Conexión exitosa con Firebase!');
+        else showToast(`⚠️ Firebase respondió HTTP ${res.status}. Revisa las reglas.`);
+      } catch {
+        showToast('❌ No se pudo conectar. Verifica la URL.');
+      }
+    }
+
+    function handleSaveDbUrl(e) {
+      e.preventDefault();
+      const val = document.getElementById('db-url-input').value;
+      setDbUrl(val);
+      closeModal();
+      showToast(getDbUrl() ? '✅ Base de datos guardada' : 'Base de datos desconectada');
+      render();
+    }
+
     function openSettingsModal() {
       const modal = document.getElementById('modal-content');
       modal.innerHTML = `
@@ -1779,12 +1931,17 @@
           <h3 style="margin:0;">⚙️ Ajustes y Respaldo</h3>
           <button class="btn btn-outline btn-sm" onclick="closeModal()">Cerrar</button>
         </div>
-        <p class="small muted">Los datos se guardan localmente en tu dispositivo. Puedes exportar un respaldo JSON en caso de cambiar de teléfono o limpiar el navegador.</p>
 
         <div class="card" style="background:#f9fafb; margin-bottom:12px;">
-          <h3 style="font-size:0.95rem;">💾 Respaldar / Restaurar Datos</h3>
+          <h3 style="font-size:0.95rem;">☁️ Base de Datos en la Nube</h3>
+          <p class="small muted" style="word-break:break-all;">${getDbUrl() ? escapeHTML(getDbUrl()) : 'No configurada'}</p>
+          <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="openDatabaseModal()">Configurar / Cambiar URL Firebase</button>
+        </div>
+
+        <div class="card" style="background:#f9fafb; margin-bottom:12px;">
+          <h3 style="font-size:0.95rem;">💾 Respaldar / Restaurar Caché (JSON)</h3>
           <div class="btn-grid" style="margin-top:8px;">
-            <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="exportBackupJSON()">⬇️ Descargar JSON</button>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="exportBackupJSON()">⬇️ Descargar JSON</button>
             <label class="btn btn-outline btn-sm" style="width:100%; margin:0; cursor:pointer;">
               ⬆️ Restaurar JSON
               <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)">
@@ -1794,8 +1951,8 @@
 
         <div class="card" style="background:#fffbeb; border-color:#fde68a; margin-bottom:12px;">
           <h3 style="font-size:0.95rem;">📲 Instalar en tu Teléfono</h3>
-          <p class="small" style="margin-bottom:6px;"><strong>iPhone / iPad (Safari):</strong> Toca el botón <em>Compartir</em> y elige <em>"Agregar a inicio"</em>.</p>
-          <p class="small" style="margin-bottom:0;"><strong>Android (Chrome):</strong> Toca el menú <em>⋮</em> y elige <em>"Instalar aplicación"</em> o <em>"Agregar a pantalla de inicio"</em>.</p>
+          <p class="small" style="margin-bottom:6px;"><strong>iPhone / iPad (Safari):</strong> Toca <em>Compartir</em> → <em>"Agregar a inicio"</em>.</p>
+          <p class="small" style="margin-bottom:0;"><strong>Android (Chrome):</strong> Menú <em>⋮</em> → <em>"Instalar aplicación"</em>.</p>
         </div>
 
         <p class="small muted" style="text-align:center; margin:0;">Amigo Secreto PWA • Versión ${APP_VERSION}</p>
@@ -1812,8 +1969,9 @@
         app: 'AmigoSecretoPWA',
         version: APP_VERSION,
         exportedAt: new Date().toISOString(),
-        events: loadEvents(),
-        participations: loadParticipations()
+        dbUrl: getDbUrl(),
+        rooms: loadCachedRooms(),
+        sessions: loadSessions()
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1832,10 +1990,11 @@
       reader.onload = function (ev) {
         try {
           const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data.events)) saveEvents(data.events);
-          if (Array.isArray(data.participations)) saveParticipations(data.participations);
+          if (data.dbUrl) setDbUrl(data.dbUrl);
+          if (data.rooms) localStorage.setItem(STORAGE_ROOMS, JSON.stringify(data.rooms));
+          if (data.sessions) localStorage.setItem(STORAGE_SESSIONS, JSON.stringify(data.sessions));
           closeModal();
-          showToast('✅ Datos restaurados correctamente');
+          showToast('✅ Datos restaurados');
           navigate('home');
         } catch {
           showToast('❌ Archivo JSON inválido');
@@ -1845,7 +2004,7 @@
     }
 
     // Boot
-    checkUrlParamsOnLoad();
+    checkUrlOnLoad();
   </script>
 </body>
 </html>
